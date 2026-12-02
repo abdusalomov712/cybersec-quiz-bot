@@ -160,7 +160,11 @@ def admin_dashboard(db):
 
 
 def _post_json(url, payload, headers=None, timeout=20):
-    req_headers = {"Content-Type": "application/json"}
+    req_headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    }
     if headers:
         req_headers.update(headers)
     req = Request(url, data=dump(payload).encode(), headers=req_headers)
@@ -232,12 +236,13 @@ def tutor_answer(question):
         lambda: _ask_ollama(prompt),
     ]
 
-    for call_provider in providers:
+    for idx, call_provider in enumerate(providers, 1):
         try:
             ans = call_provider()
             if ans and str(ans).strip():
                 return str(ans).strip()[:3500]
-        except Exception:
+        except Exception as e:
+            print(f"[AI_TUTOR] Provider {idx} error: {e}", flush=True)
             continue
 
     return "AI ustoz hozir ulanmayapti. API kalitlari/URL manzillari yoki Ollama sozlamalarini tekshiring."
