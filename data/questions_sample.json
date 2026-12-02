@@ -1,0 +1,25 @@
+[
+  {
+    "id": "NAMUNA-001",
+    "category": "cybersecurity",
+    "level": "beginner",
+    "topic": "Parol menejeri",
+    "text": "Parollarni xavfsiz saqlashga qaysi vosita yordam beradi?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Parol menejeri"
+      },
+      {
+        "id": "o1",
+        "text": "Ochiq post"
+      },
+      {
+        "id": "o2",
+        "text": "Profil tavsifi"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Parol menejeri yozuvlarni himoyalangan omborda saqlaydi."
+  }
+]

@@ -1,0 +1,3082 @@
+[
+  {
+    "id": "CY-001",
+    "category": "cybersecurity",
+    "level": "beginner",
+    "topic": "Parol",
+    "text": "Qaysi parolni boshqa saytda ham ishlatish mumkin?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Hech qaysisini"
+      },
+      {
+        "id": "o1",
+        "text": "Faqat qisqasini"
+      },
+      {
+        "id": "o2",
+        "text": "Faqat eskisini"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Har akkaunt uchun alohida parol bir saytdagi sizishni boshqasidan ajratadi."
+  },
+  {
+    "id": "CY-002",
+    "category": "cybersecurity",
+    "level": "beginner",
+    "topic": "Ikkinchi omil",
+    "text": "Paroldan tashqari qaysi vosita kirishni tasdiqlashi mumkin?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Profil rasmi"
+      },
+      {
+        "id": "o2",
+        "text": "Ochiq username"
+      },
+      {
+        "id": "o0",
+        "text": "Xavfsizlik kaliti"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Kalitga egalik alohida tasdiqlanadi."
+  },
+  {
+    "id": "CY-003",
+    "category": "cybersecurity",
+    "level": "beginner",
+    "topic": "Fishing",
+    "text": "Kutilmagan xabarda parol so‘ralsa nima qilasiz?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Havolani tarqataman"
+      },
+      {
+        "id": "o0",
+        "text": "Rasmiy ilovani ochaman"
+      },
+      {
+        "id": "o1",
+        "text": "Javobga yozaman"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Ilovani mustaqil ochib so‘rov haqiqiyligini tekshirasiz."
+  },
+  {
+    "id": "CY-004",
+    "category": "cybersecurity",
+    "level": "beginner",
+    "topic": "Maxfiylik",
+    "text": "Suratni faqat do‘stlar ko‘rishi uchun nimani sozlaysiz?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Auditoriyani"
+      },
+      {
+        "id": "o1",
+        "text": "Shriftni"
+      },
+      {
+        "id": "o2",
+        "text": "Ekran yorqinligini"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Auditoriya sozlamasi post kimga ko‘rinishini belgilaydi."
+  },
+  {
+    "id": "CY-005",
+    "category": "cybersecurity",
+    "level": "beginner",
+    "topic": "Zaxira",
+    "text": "Fayl yo‘qolganda uni nima qaytarishga yordam beradi?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Yorliq"
+      },
+      {
+        "id": "o2",
+        "text": "Fayl nomi"
+      },
+      {
+        "id": "o0",
+        "text": "Zaxira nusxa"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Zaxirada fayl ma’lumotining alohida nusxasi turadi."
+  },
+  {
+    "id": "CY-006",
+    "category": "cybersecurity",
+    "level": "beginner",
+    "topic": "Yangilanish",
+    "text": "Ilovaning xavfsizlik tuzatishlari odatda qanday keladi?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Ovoz sozlamasida"
+      },
+      {
+        "id": "o0",
+        "text": "Yangilanish orqali"
+      },
+      {
+        "id": "o1",
+        "text": "Fon rasmi bilan"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Yangilanish ishlab chiquvchi tuzatgan kamchiliklarni yopadi."
+  },
+  {
+    "id": "CY-007",
+    "category": "cybersecurity",
+    "level": "beginner",
+    "topic": "Ekran qulfi",
+    "text": "Kompyuter yonidan ketganda nimani yoqasiz?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Ekran qulfini"
+      },
+      {
+        "id": "o1",
+        "text": "Musiqani"
+      },
+      {
+        "id": "o2",
+        "text": "Yorug‘likni"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Qulf qayta kirishda shaxsni tasdiqlashni talab qiladi."
+  },
+  {
+    "id": "CY-008",
+    "category": "cybersecurity",
+    "level": "beginner",
+    "topic": "Ruxsat",
+    "text": "Ovoz yozish ilovasi qaysi ruxsatga muhtoj?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Kontaktlar"
+      },
+      {
+        "id": "o2",
+        "text": "Geolokatsiya"
+      },
+      {
+        "id": "o0",
+        "text": "Mikrofon"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Ovoz olish uchun mikrofon kerak."
+  },
+  {
+    "id": "CY-009",
+    "category": "cybersecurity",
+    "level": "beginner",
+    "topic": "Tiklash kodi",
+    "text": "Zaxira kirish kodini qayerda saqlagan ma’qul?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Profil tavsifida"
+      },
+      {
+        "id": "o0",
+        "text": "Himoyalangan joyda"
+      },
+      {
+        "id": "o1",
+        "text": "Ochiq guruhda"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Kod akkauntga kirish imkonini beradi."
+  },
+  {
+    "id": "CY-010",
+    "category": "cybersecurity",
+    "level": "beginner",
+    "topic": "Shaxsiy ma’lumot",
+    "text": "Qaysi ma’lumotni ochiq profilga joylash xavfli?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Uy manzili"
+      },
+      {
+        "id": "o1",
+        "text": "Sevimli rang"
+      },
+      {
+        "id": "o2",
+        "text": "Sevimli janr"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Uy manzili odamning yashash joyini oshkor qiladi."
+  },
+  {
+    "id": "CY-011",
+    "category": "cybersecurity",
+    "level": "junior",
+    "topic": "Seanslar",
+    "text": "Profilingizda begona faol seansni ko‘rdingiz. Uni darhol qanday uzasiz?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Avatarni o‘zgartirasiz"
+      },
+      {
+        "id": "o3",
+        "text": "Xabarlarni yashirasiz"
+      },
+      {
+        "id": "o0",
+        "text": "Seansni yakunlaysiz"
+      },
+      {
+        "id": "o1",
+        "text": "Ilovani yopasiz"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Seansni bekor qilish aynan o‘sha qurilmaning joriy kirishini tugatadi."
+  },
+  {
+    "id": "CY-012",
+    "category": "cybersecurity",
+    "level": "junior",
+    "topic": "Domen",
+    "text": "Xatda bank logosi bor, lekin havola manzili tanish emas. Qaysi tekshiruv ishonchli?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Imzodagi ismni o‘qish"
+      },
+      {
+        "id": "o0",
+        "text": "Bankning saqlangan manzilidan kirish"
+      },
+      {
+        "id": "o1",
+        "text": "Logoni kattalashtirish"
+      },
+      {
+        "id": "o2",
+        "text": "Xat rangini tekshirish"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Saqlangan rasmiy manzil xatdagi havoladan mustaqil yo‘l beradi."
+  },
+  {
+    "id": "CY-013",
+    "category": "cybersecurity",
+    "level": "junior",
+    "topic": "Ulashish",
+    "text": "Hisobotni faqat bir hamkasb o‘qishi kerak. Qaysi ruxsat mos?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Ismli hisobga o‘qish"
+      },
+      {
+        "id": "o1",
+        "text": "Havolali barchaga tahrir"
+      },
+      {
+        "id": "o2",
+        "text": "Ommaga o‘qish"
+      },
+      {
+        "id": "o3",
+        "text": "Jamoaga egalik"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Ismli ruxsat oluvchini va bajariladigan amalni cheklaydi."
+  },
+  {
+    "id": "CY-014",
+    "category": "cybersecurity",
+    "level": "junior",
+    "topic": "Nusxani sinash",
+    "text": "Kecha zaxira yaratildi. Bitta hujjat qayta ochilishini qanday tekshirasiz?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Faqat hajmini ko‘raman"
+      },
+      {
+        "id": "o2",
+        "text": "Nomini yangilayman"
+      },
+      {
+        "id": "o3",
+        "text": "Aslini o‘chiraman"
+      },
+      {
+        "id": "o0",
+        "text": "Alohida joyga tiklab ochaman"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Sinov tiklashi faylning amalda o‘qilishini tekshiradi."
+  },
+  {
+    "id": "CY-015",
+    "category": "cybersecurity",
+    "level": "junior",
+    "topic": "Kirish so‘rovi",
+    "text": "Telefoningizga siz boshlamagan kirish tasdig‘i keldi. Qaysi amal mos?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Kodni guruhga yuborish"
+      },
+      {
+        "id": "o3",
+        "text": "Barcha ogohlantirishni o‘chirish"
+      },
+      {
+        "id": "o0",
+        "text": "Rad etib kirish tarixini tekshirish"
+      },
+      {
+        "id": "o1",
+        "text": "Bir marta tasdiqlash"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Rad etish urinishni tasdiqlamaydi, tarix esa holatni baholashga yordam beradi."
+  },
+  {
+    "id": "CY-016",
+    "category": "cybersecurity",
+    "level": "junior",
+    "topic": "Metadata",
+    "text": "Sayohat suratidan joylashuv oshkor bo‘lmasin. Yuborishdan oldin nimani tekshirasiz?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Fayl tartibini"
+      },
+      {
+        "id": "o0",
+        "text": "GPS metama’lumotini"
+      },
+      {
+        "id": "o1",
+        "text": "Ekran o‘lchamini"
+      },
+      {
+        "id": "o2",
+        "text": "Albom rangini"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Kamera koordinatani rasm ichida saqlagan bo‘lishi mumkin."
+  },
+  {
+    "id": "CY-017",
+    "category": "cybersecurity",
+    "level": "junior",
+    "topic": "Umumiy kompyuter",
+    "text": "Kutubxona kompyuterida pochtani ishlatdingiz. Qaysi amal hisobdan chiqaradi?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Chiqish tugmasini bosish"
+      },
+      {
+        "id": "o1",
+        "text": "Oynani kichraytirish"
+      },
+      {
+        "id": "o2",
+        "text": "Monitorni o‘chirish"
+      },
+      {
+        "id": "o3",
+        "text": "Sahifani yangilash"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Chiqish xizmatdagi seansni yakunlaydi."
+  },
+  {
+    "id": "CY-018",
+    "category": "cybersecurity",
+    "level": "junior",
+    "topic": "Ilova manbasi",
+    "text": "Messendjer yangilanishini fayl qilib yuborishdi. Qayerdan yangilaysiz?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Xat ilovasidan"
+      },
+      {
+        "id": "o2",
+        "text": "Tasodifiy forumdan"
+      },
+      {
+        "id": "o3",
+        "text": "Qisqa havoladan"
+      },
+      {
+        "id": "o0",
+        "text": "Rasmiy do‘kondan"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Rasmiy tarqatish kanali soxta paket xavfini kamaytiradi."
+  },
+  {
+    "id": "CY-019",
+    "category": "cybersecurity",
+    "level": "junior",
+    "topic": "Jurnal maxfiyligi",
+    "text": "Yordam guruhiga log yuborasiz. Unda kirish tokeni ko‘rindi. Nimani yuborasiz?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Tokenning o‘zini"
+      },
+      {
+        "id": "o3",
+        "text": "Akkaunt parolini"
+      },
+      {
+        "id": "o0",
+        "text": "Token yashirilgan nusxani"
+      },
+      {
+        "id": "o1",
+        "text": "Asl jurnalni"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Muammoni ko‘rsatish uchun kirish siri kerak emas."
+  },
+  {
+    "id": "CY-020",
+    "category": "cybersecurity",
+    "level": "junior",
+    "topic": "O‘chirish muddati",
+    "text": "Tadbir tugadi, aloqa ro‘yxatiga ehtiyoj qolmadi va saqlash talabi yo‘q. Nima qilasiz?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Nusxalarni ko‘paytirish"
+      },
+      {
+        "id": "o0",
+        "text": "Belgilangan tartibda o‘chirish"
+      },
+      {
+        "id": "o1",
+        "text": "Ochiq arxivga qo‘yish"
+      },
+      {
+        "id": "o2",
+        "text": "Boshqa guruhga yuborish"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Keraksiz ma’lumotni olib tashlash keyingi oshkor bo‘lish xavfini kamaytiradi."
+  },
+  {
+    "id": "CY-021",
+    "category": "cybersecurity",
+    "level": "senior",
+    "topic": "Zaxira izolyatsiyasi",
+    "text": "Ishchi hisob tarmoq diskidagi nusxalarni ham o‘chira oladi. Shu hisob buzilganda bir tiklash nuqtasi saqlanishi kerak. Qaysi yechim mos?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Hisob o‘chira olmaydigan o‘zgarmas nusxa"
+      },
+      {
+        "id": "o1",
+        "text": "O‘sha hisob yozadigan boshqa tarmoq papkasi"
+      },
+      {
+        "id": "o2",
+        "text": "Bitta diskda tez-tez sinxronlash"
+      },
+      {
+        "id": "o3",
+        "text": "Eski nusxalarni o‘sha hisob arxiviga yig‘ish"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Saqlash muddati davomida o‘chirishdan himoyalangan nusxa ishchi hisob vakolatidan tashqarida qoladi."
+  },
+  {
+    "id": "CY-022",
+    "category": "cybersecurity",
+    "level": "senior",
+    "topic": "Dalillar",
+    "text": "Hodisa vaqti bahsli. Jurnal nusxasini keyin tekshirish kerak. Tahlilni qanday boshlaysiz?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Jurnalni avval tahrirlab keyin xeshlash"
+      },
+      {
+        "id": "o2",
+        "text": "Faqat hodisaga o‘xshash satrni qoldirish"
+      },
+      {
+        "id": "o3",
+        "text": "Satrlarni yangi faylga vaqtsiz eksport qilish"
+      },
+      {
+        "id": "o0",
+        "text": "Aslni himoyalab xeshli nusxada ishlash"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Xesh nusxa yaxlitligini tekshirishga imkon beradi, asl saqlanadi."
+  },
+  {
+    "id": "CY-023",
+    "category": "cybersecurity",
+    "level": "senior",
+    "topic": "Vakolat muddati",
+    "text": "Maslahatchiga ikki kunlik tahrir kerak. Avtomatik tugash mavjud. Qaysi ruxsatni tanlaysiz?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Umumiy egasi paroli"
+      },
+      {
+        "id": "o3",
+        "text": "Muddatli to‘liq egalik"
+      },
+      {
+        "id": "o0",
+        "text": "Ikki kunga cheklangan tahrir"
+      },
+      {
+        "id": "o1",
+        "text": "Doimiy administrator"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Vaqt va amal birga cheklansa ish uchun yetarli vakolat qoladi."
+  },
+  {
+    "id": "CY-024",
+    "category": "cybersecurity",
+    "level": "senior",
+    "topic": "Hisobni tiklash",
+    "text": "Jamoa yagona administrator telefonini yo‘qotsa ham kirishni tiklamoqchi. SMS ishlamaydi. Oldindan nima tayyorlanadi?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Faqat telefon raqami ro‘yxati"
+      },
+      {
+        "id": "o0",
+        "text": "Sinab ko‘rilgan alohida saqlanadigan tiklash kaliti"
+      },
+      {
+        "id": "o1",
+        "text": "Telefonda yagona kod nusxasi"
+      },
+      {
+        "id": "o2",
+        "text": "Ochiq chatda doimiy parol"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Mustaqil saqlangan kalit yo‘qolgan telefonga bog‘liq emas."
+  },
+  {
+    "id": "CY-025",
+    "category": "cybersecurity",
+    "level": "senior",
+    "topic": "Javob tartibi",
+    "text": "Bir ish stansiyasida fayllar kutilmaganda shifrlanmoqda. Tarmoq orqali tarqalishni darhol cheklash ustuvor. Dastlab nima qilasiz?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Stansiyani tarmoqdan ajratish"
+      },
+      {
+        "id": "o1",
+        "text": "Umumiy diskni unga ulash"
+      },
+      {
+        "id": "o2",
+        "text": "Avval uzoq hisobot yozish"
+      },
+      {
+        "id": "o3",
+        "text": "Fayllarni jamoaga tarqatish"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Izolyatsiya boshqa qurilmalarga ulanish yo‘lini uzadi."
+  },
+  {
+    "id": "CY-026",
+    "category": "cybersecurity",
+    "level": "senior",
+    "topic": "Audit",
+    "text": "Umumiy admin hisobi bilan kim ruxsat o‘zgartirgani noma’lum. Har amalni ijrochiga bog‘lash uchun nima kerak?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Bitta uzun umumiy parol"
+      },
+      {
+        "id": "o2",
+        "text": "Bir xil ko‘rinadigan ism"
+      },
+      {
+        "id": "o3",
+        "text": "Faqat kunlik jami amallar"
+      },
+      {
+        "id": "o0",
+        "text": "Shaxsiy admin hisoblari va audit jurnali"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Noyob ijrochi identifikatori audit yozuvi bilan bog‘lanadi."
+  },
+  {
+    "id": "CY-027",
+    "category": "cybersecurity",
+    "level": "senior",
+    "topic": "Ma’lumotni kamaytirish",
+    "text": "So‘rovnomada faqat tumanlar kesimidagi son kerak. Qayta aloqa rejalashtirilmagan. Qaysi maydon yetarli?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Telefon va tuman"
+      },
+      {
+        "id": "o3",
+        "text": "Pasport va manzil"
+      },
+      {
+        "id": "o0",
+        "text": "Tuman nomi"
+      },
+      {
+        "id": "o1",
+        "text": "Uy va xonadon raqami"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Kerakli guruhlashni shaxsni aniqlovchi ortiqcha ma’lumotsiz bajarish mumkin."
+  },
+  {
+    "id": "CY-028",
+    "category": "cybersecurity",
+    "level": "senior",
+    "topic": "Xizmat siri",
+    "text": "O‘qish tokeni ommaga chiqdi. Eski nusxalar saqlangan bo‘lishi mumkin. Qaysi amal foydalanishni to‘xtatadi?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Token ko‘rsatilgan jurnalni tozalash"
+      },
+      {
+        "id": "o0",
+        "text": "Eski tokenni bekor qilib yangisini chiqarish"
+      },
+      {
+        "id": "o1",
+        "text": "Faqat postni o‘chirish"
+      },
+      {
+        "id": "o2",
+        "text": "Token turgan papka ruxsatini toraytirish"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Bekor qilingan token keyingi so‘rovlarda yaroqsiz bo‘ladi."
+  },
+  {
+    "id": "CY-029",
+    "category": "cybersecurity",
+    "level": "senior",
+    "topic": "Tiklash nuqtasi",
+    "text": "Tizim 14:00 da buzilgan; 13:55 nusxa tekshirilgan, 14:05 nusxa buzilgan. Eng kam yo‘qotish bilan qayerdan tiklaysiz?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "13:55 tekshirilgan nusxadan"
+      },
+      {
+        "id": "o1",
+        "text": "14:05 nusxadan"
+      },
+      {
+        "id": "o2",
+        "text": "Kecha tonggi nusxadan"
+      },
+      {
+        "id": "o3",
+        "text": "Bo‘sh katalogdan"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "13:55 buzilishdan oldingi eng yaqin tasdiqlangan holat."
+  },
+  {
+    "id": "CY-030",
+    "category": "cybersecurity",
+    "level": "senior",
+    "topic": "Tasdiqlash kanali",
+    "text": "Rahbar nomidan yangi hisobga to‘lov so‘raldi. Xat qutisi buzilgan bo‘lishi mumkin. Qaysi tasdiq mustaqil?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Shu xatga javob"
+      },
+      {
+        "id": "o2",
+        "text": "Xatdagi yangi raqamga yozish"
+      },
+      {
+        "id": "o3",
+        "text": "Imzodagi logoni solishtirish"
+      },
+      {
+        "id": "o0",
+        "text": "Avvaldan ma’lum raqamga qo‘ng‘iroq"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Oldindan tekshirilgan raqam shubhali xatdagi aloqa ma’lumotlariga tayanmaydi."
+  },
+  {
+    "id": "KA-001",
+    "category": "kali_linux",
+    "level": "beginner",
+    "topic": "Terminal",
+    "text": "Qaysi buyruq hozirgi papka manzilini ko‘rsatadi?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "pwd"
+      },
+      {
+        "id": "o1",
+        "text": "ls"
+      },
+      {
+        "id": "o2",
+        "text": "cd"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "pwd joriy ish katalogining yo‘lini chiqaradi."
+  },
+  {
+    "id": "KA-002",
+    "category": "kali_linux",
+    "level": "beginner",
+    "topic": "Papka",
+    "text": "Papka ichidagi nomlarni qaysi buyruq chiqaradi?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "pwd"
+      },
+      {
+        "id": "o2",
+        "text": "date"
+      },
+      {
+        "id": "o0",
+        "text": "ls"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "ls katalog tarkibini ko‘rsatadi."
+  },
+  {
+    "id": "KA-003",
+    "category": "kali_linux",
+    "level": "beginner",
+    "topic": "O‘tish",
+    "text": "Boshqa papkaga qaysi buyruq bilan o‘tiladi?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "id"
+      },
+      {
+        "id": "o0",
+        "text": "cd"
+      },
+      {
+        "id": "o1",
+        "text": "cat"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "cd terminalning ish katalogini o‘zgartiradi."
+  },
+  {
+    "id": "KA-004",
+    "category": "kali_linux",
+    "level": "beginner",
+    "topic": "Fayl",
+    "text": "Kichik matn faylini qaysi buyruq ekranga chiqaradi?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "cat"
+      },
+      {
+        "id": "o1",
+        "text": "mkdir"
+      },
+      {
+        "id": "o2",
+        "text": "whoami"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "cat fayl mazmunini standart chiqishga yozadi."
+  },
+  {
+    "id": "KA-005",
+    "category": "kali_linux",
+    "level": "beginner",
+    "topic": "Yaratish",
+    "text": "Yangi papka yaratish buyrug‘i qaysi?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "echo"
+      },
+      {
+        "id": "o2",
+        "text": "clear"
+      },
+      {
+        "id": "o0",
+        "text": "mkdir"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "mkdir yangi katalog yaratadi."
+  },
+  {
+    "id": "KA-006",
+    "category": "kali_linux",
+    "level": "beginner",
+    "topic": "Hisob",
+    "text": "Joriy foydalanuvchi nomini nima ko‘rsatadi?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "uptime"
+      },
+      {
+        "id": "o0",
+        "text": "whoami"
+      },
+      {
+        "id": "o1",
+        "text": "date"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "whoami amaldagi foydalanuvchi nomini chiqaradi."
+  },
+  {
+    "id": "KA-007",
+    "category": "kali_linux",
+    "level": "beginner",
+    "topic": "Qo‘llanma",
+    "text": "Buyruq qo‘llanmasini qaysi vosita ochadi?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "man"
+      },
+      {
+        "id": "o1",
+        "text": "mv"
+      },
+      {
+        "id": "o2",
+        "text": "wc"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "man o‘rnatilgan qo‘llanma sahifasini ochadi."
+  },
+  {
+    "id": "KA-008",
+    "category": "kali_linux",
+    "level": "beginner",
+    "topic": "Vaqt",
+    "text": "Tizim vaqtini qaysi buyruq chiqaradi?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "file"
+      },
+      {
+        "id": "o2",
+        "text": "sort"
+      },
+      {
+        "id": "o0",
+        "text": "date"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "date joriy sana va vaqtni ko‘rsatadi."
+  },
+  {
+    "id": "KA-009",
+    "category": "kali_linux",
+    "level": "beginner",
+    "topic": "Uy katalogi",
+    "text": "Terminalda ~ belgisi odatda qaysi papkani bildiradi?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Vaqtinchalik katalog"
+      },
+      {
+        "id": "o0",
+        "text": "Uy katalogi"
+      },
+      {
+        "id": "o1",
+        "text": "Ildiz katalogi"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Shell alohida yozilgan ~ belgisini foydalanuvchining uy yo‘liga almashtiradi."
+  },
+  {
+    "id": "KA-010",
+    "category": "kali_linux",
+    "level": "beginner",
+    "topic": "Tozalash",
+    "text": "Terminal ekranini qaysi buyruq tozalaydi?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "clear"
+      },
+      {
+        "id": "o1",
+        "text": "head"
+      },
+      {
+        "id": "o2",
+        "text": "less"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "clear terminal ko‘rinishini tozalaydi."
+  },
+  {
+    "id": "KA-011",
+    "category": "kali_linux",
+    "level": "junior",
+    "topic": "Yashirin fayllar",
+    "text": "Oddiy ls natijasida .env ko‘rinmadi. Qaysi buyruq uni ham chiqaradi?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "ls -r"
+      },
+      {
+        "id": "o3",
+        "text": "ls -S"
+      },
+      {
+        "id": "o0",
+        "text": "ls -a"
+      },
+      {
+        "id": "o1",
+        "text": "ls -t"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "-a nuqta bilan boshlangan nomlarni ham chiqaradi."
+  },
+  {
+    "id": "KA-012",
+    "category": "kali_linux",
+    "level": "junior",
+    "topic": "Fayl nomi",
+    "text": "Joriy papkada «yangi reja.txt» bor. Qaysi buyruq uni bitta fayl sifatida o‘qiydi?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "cat reja.txt"
+      },
+      {
+        "id": "o0",
+        "text": "cat \"yangi reja.txt\""
+      },
+      {
+        "id": "o1",
+        "text": "cat yangi reja.txt"
+      },
+      {
+        "id": "o2",
+        "text": "cat yangi"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Qo‘shtirnoq bo‘sh joyli nomni bitta argument qilib saqlaydi."
+  },
+  {
+    "id": "KA-013",
+    "category": "kali_linux",
+    "level": "junior",
+    "topic": "Paketlar",
+    "text": "O‘rnatishdan oldin ombordagi paket ro‘yxatini yangilamoqchisiz. Qaysi amal mos?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "sudo apt update"
+      },
+      {
+        "id": "o1",
+        "text": "apt show bash"
+      },
+      {
+        "id": "o2",
+        "text": "apt list --installed"
+      },
+      {
+        "id": "o3",
+        "text": "apt search bash"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "update paket indekslarini qayta oladi."
+  },
+  {
+    "id": "KA-014",
+    "category": "kali_linux",
+    "level": "junior",
+    "topic": "Ruxsatlar",
+    "text": "ls -l natijasida fayl ruxsati -rw-------. Kim faylni oddiy ruxsatlar bilan yoza oladi?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Guruh a’zolari"
+      },
+      {
+        "id": "o2",
+        "text": "Har qanday hisob"
+      },
+      {
+        "id": "o3",
+        "text": "Faqat mehmon"
+      },
+      {
+        "id": "o0",
+        "text": "Egasi"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Birinchi rw- uchligi egasining o‘qish va yozish huquqini bildiradi."
+  },
+  {
+    "id": "KA-015",
+    "category": "kali_linux",
+    "level": "junior",
+    "topic": "Jarayonlar",
+    "text": "CPU sarfi jonli o‘zgarishini terminalda kuzatish kerak. Qaysi vosita mos?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "uname"
+      },
+      {
+        "id": "o3",
+        "text": "groups"
+      },
+      {
+        "id": "o0",
+        "text": "top"
+      },
+      {
+        "id": "o1",
+        "text": "pwd"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "top jarayonlar ro‘yxatini davriy yangilaydi."
+  },
+  {
+    "id": "KA-016",
+    "category": "kali_linux",
+    "level": "junior",
+    "topic": "Jurnallar",
+    "text": "systemd tizimida faqat joriy yuklanish jurnalini ko‘rmoqchisiz. Nima ishlatasiz?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "ls -d"
+      },
+      {
+        "id": "o0",
+        "text": "journalctl -b"
+      },
+      {
+        "id": "o1",
+        "text": "date -u"
+      },
+      {
+        "id": "o2",
+        "text": "uname -a"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Joriy yuklanish uchun -b filtri qo‘llanadi."
+  },
+  {
+    "id": "KA-017",
+    "category": "kali_linux",
+    "level": "junior",
+    "topic": "Disk",
+    "text": "Fayl tizimida necha gigabayt bo‘shligini bilish kerak. Qaysi buyruq mos?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "df -h"
+      },
+      {
+        "id": "o1",
+        "text": "du -s ."
+      },
+      {
+        "id": "o2",
+        "text": "ls -i"
+      },
+      {
+        "id": "o3",
+        "text": "free -h"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "df fayl tizimi sig‘imi va bo‘sh joyini, -h qulay birliklarni chiqaradi."
+  },
+  {
+    "id": "KA-018",
+    "category": "kali_linux",
+    "level": "junior",
+    "topic": "Interfeys",
+    "text": "O‘z kompyuteringizda interfeysga berilgan IP manzilni ko‘ring. Qaysi buyruq mos?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "ip route help"
+      },
+      {
+        "id": "o2",
+        "text": "hostname -s"
+      },
+      {
+        "id": "o3",
+        "text": "cat /etc/shells"
+      },
+      {
+        "id": "o0",
+        "text": "ip address show"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "address show mahalliy interfeyslar va ulardagi manzillarni chiqaradi."
+  },
+  {
+    "id": "KA-019",
+    "category": "kali_linux",
+    "level": "junior",
+    "topic": "Fayl oxiri",
+    "text": "Katta jurnalning oxirgi 5 satri kerak. Qaysi buyruq mos?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "wc -l app.log"
+      },
+      {
+        "id": "o3",
+        "text": "sort app.log"
+      },
+      {
+        "id": "o0",
+        "text": "tail -n 5 app.log"
+      },
+      {
+        "id": "o1",
+        "text": "head -n 5 app.log"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "tail fayl oxiridan so‘ralgan satrlarni chiqaradi."
+  },
+  {
+    "id": "KA-020",
+    "category": "kali_linux",
+    "level": "junior",
+    "topic": "Guruhlar",
+    "text": "Joriy hisob qaysi guruhlarga kirishini tekshiryapsiz. Qaysi buyruq mos?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "arch"
+      },
+      {
+        "id": "o0",
+        "text": "id"
+      },
+      {
+        "id": "o1",
+        "text": "pwd"
+      },
+      {
+        "id": "o2",
+        "text": "tty"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "id foydalanuvchi va guruh identifikatorlarini ko‘rsatadi."
+  },
+  {
+    "id": "KA-021",
+    "category": "kali_linux",
+    "level": "senior",
+    "topic": "Katalog ruxsati",
+    "text": "Guruh ma’lum nomdagi faylga kira olishi kerak, lekin papka nomlarini sanamasin. Ota yo‘llar ochiq. Katalogga qaysi guruh huquqi yetadi?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Faqat x"
+      },
+      {
+        "id": "o1",
+        "text": "Faqat r"
+      },
+      {
+        "id": "o2",
+        "text": "Faqat w"
+      },
+      {
+        "id": "o3",
+        "text": "rwx"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Katalogdagi x ma’lum yo‘l bo‘ylab o‘tishga, r esa nomlarni o‘qishga xizmat qiladi."
+  },
+  {
+    "id": "KA-022",
+    "category": "kali_linux",
+    "level": "senior",
+    "topic": "Xizmat jurnali",
+    "text": "Xato faqat bugun backup.service da yuz bergan. Boshqa xizmat yozuvlarisiz qaysi so‘rov mos?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "journalctl -u backup.service"
+      },
+      {
+        "id": "o2",
+        "text": "journalctl --since today"
+      },
+      {
+        "id": "o3",
+        "text": "journalctl -b -p err"
+      },
+      {
+        "id": "o0",
+        "text": "journalctl -u backup.service --since today"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "-u xizmatni, --since esa vaqtni chegaralaydi."
+  },
+  {
+    "id": "KA-023",
+    "category": "kali_linux",
+    "level": "senior",
+    "topic": "Disk inode",
+    "text": "Diskda gigabaytlar bo‘sh, lekin juda ko‘p mayda fayldan keyin yangi fayl yaralmayapti. Avval qaysi ko‘rsatkich tekshiriladi?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "du -sh dagi katalog hajmi"
+      },
+      {
+        "id": "o3",
+        "text": "lsblk dagi disk sig‘imi"
+      },
+      {
+        "id": "o0",
+        "text": "df -i dagi bo‘sh inode"
+      },
+      {
+        "id": "o1",
+        "text": "df -h dagi bo‘sh bayt"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Inode tugasa bo‘sh bayt bo‘lsa ham yangi faylga yozuv ajratilmaydi."
+  },
+  {
+    "id": "KA-024",
+    "category": "kali_linux",
+    "level": "senior",
+    "topic": "DNS",
+    "text": "O‘z ichki serveringiz IP orqali javob beradi, nom orqali topilmaydi. Tizimning nom yechish natijasini nima bilan tekshirasiz?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "ss bilan mahalliy soketlarni ko‘rish"
+      },
+      {
+        "id": "o0",
+        "text": "getent hosts server.lan"
+      },
+      {
+        "id": "o1",
+        "text": "ip route get bilan yo‘lni ko‘rish"
+      },
+      {
+        "id": "o2",
+        "text": "ip link bilan ulanish holatini ko‘rish"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "getent tizim sozlagan nom manbalari orqali so‘rov bajaradi."
+  },
+  {
+    "id": "KA-025",
+    "category": "kali_linux",
+    "level": "senior",
+    "topic": "Standart yo‘l",
+    "text": "Ikki tarmoq interfeysi bor. Paket jo‘natmasdan 192.0.2.8 uchun yadro tanlaydigan yo‘lni qanday ko‘rasiz?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "ip route get 192.0.2.8"
+      },
+      {
+        "id": "o1",
+        "text": "ip link show"
+      },
+      {
+        "id": "o2",
+        "text": "ip addr show lo"
+      },
+      {
+        "id": "o3",
+        "text": "hostname -I"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "route get aynan manzil uchun yo‘naltirish qarorini hisoblaydi."
+  },
+  {
+    "id": "KA-026",
+    "category": "kali_linux",
+    "level": "senior",
+    "topic": "Umask",
+    "text": "Dastur faylni 0666 bilan yaratadi. ACL yo‘q; yangi fayl faqat egasiga o‘qish va yozish uchun ochilsin. Qaysi umask mos?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "0000"
+      },
+      {
+        "id": "o2",
+        "text": "0022"
+      },
+      {
+        "id": "o3",
+        "text": "0002"
+      },
+      {
+        "id": "o0",
+        "text": "0077"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "0077 guruh va boshqalarning barcha bitlarini niqoblaydi."
+  },
+  {
+    "id": "KA-027",
+    "category": "kali_linux",
+    "level": "senior",
+    "topic": "Signal",
+    "text": "Xizmat hujjatida SIGTERM kelganda navbatni saqlab yopilishi aytilgan. Qaysi birinchi signal mos?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "STOP"
+      },
+      {
+        "id": "o3",
+        "text": "CONT"
+      },
+      {
+        "id": "o0",
+        "text": "TERM"
+      },
+      {
+        "id": "o1",
+        "text": "KILL"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "TERM dasturga o‘z yakunlash tartibini bajarish imkonini beradi."
+  },
+  {
+    "id": "KA-028",
+    "category": "kali_linux",
+    "level": "senior",
+    "topic": "Paket kelib chiqishi",
+    "text": "Bir paket ikki omborda bor. O‘rnatmasdan nomzod versiya va ustuvorliklarni ko‘rish kerak. Qaysi buyruq mos?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "apt-mark showmanual"
+      },
+      {
+        "id": "o0",
+        "text": "apt-cache policy paket"
+      },
+      {
+        "id": "o1",
+        "text": "apt list --installed paket"
+      },
+      {
+        "id": "o2",
+        "text": "dpkg-query -s paket"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "policy mavjud versiyalar, ustuvorlik va tanlangan nomzodni ko‘rsatadi."
+  },
+  {
+    "id": "KA-029",
+    "category": "kali_linux",
+    "level": "senior",
+    "topic": "Avtoyuklash",
+    "text": "systemd xizmati hozir ishlayapti, qayta yuklanganda ham ishga tushishi kerak. Install bo‘limi bor. Qaysi amal mos?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "systemctl enable xizmat"
+      },
+      {
+        "id": "o1",
+        "text": "systemctl status xizmat"
+      },
+      {
+        "id": "o2",
+        "text": "systemctl reload xizmat"
+      },
+      {
+        "id": "o3",
+        "text": "systemctl is-active xizmat"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "enable xizmatni yuklanish nishoniga bog‘laydi."
+  },
+  {
+    "id": "KA-030",
+    "category": "kali_linux",
+    "level": "senior",
+    "topic": "Ochiq fayl",
+    "text": "Katta jurnal o‘chirildi, lekin joy bo‘shamadi. Jarayon uni ochiq tutgan deb taxmin qilasiz. Qaysi tekshiruv mos?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "df -h bilan sig‘imni ko‘rish"
+      },
+      {
+        "id": "o2",
+        "text": "du -x bilan kataloglarni sanash"
+      },
+      {
+        "id": "o3",
+        "text": "ls -li bilan mavjud nomlarni ko‘rish"
+      },
+      {
+        "id": "o0",
+        "text": "lsof +L1"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "+L1 nom bog‘lanishi qolmagan ochiq fayllarni topadi."
+  },
+  {
+    "id": "FR-001",
+    "category": "frontend",
+    "level": "beginner",
+    "topic": "HTML",
+    "text": "Sahifaning asosiy sarlavhasi uchun qaysi teg mos?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "h1"
+      },
+      {
+        "id": "o1",
+        "text": "img"
+      },
+      {
+        "id": "o2",
+        "text": "br"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "h1 eng yuqori darajadagi sarlavhani bildiradi."
+  },
+  {
+    "id": "FR-002",
+    "category": "frontend",
+    "level": "beginner",
+    "topic": "Havola",
+    "text": "Boshqa sahifaga havola yaratadigan teg qaysi?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "p"
+      },
+      {
+        "id": "o2",
+        "text": "hr"
+      },
+      {
+        "id": "o0",
+        "text": "a"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "a tegi href orqali manzilni belgilaydi."
+  },
+  {
+    "id": "FR-003",
+    "category": "frontend",
+    "level": "beginner",
+    "topic": "Rasm",
+    "text": "Rasmning muqobil tavsifi qaysi atributda yoziladi?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "width"
+      },
+      {
+        "id": "o0",
+        "text": "alt"
+      },
+      {
+        "id": "o1",
+        "text": "src"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "alt rasm mazmunining matnli muqobilini beradi."
+  },
+  {
+    "id": "FR-004",
+    "category": "frontend",
+    "level": "beginner",
+    "topic": "CSS",
+    "text": "Matn rangini qaysi CSS xossasi belgilaydi?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "color"
+      },
+      {
+        "id": "o1",
+        "text": "gap"
+      },
+      {
+        "id": "o2",
+        "text": "width"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "color matnning old fon rangini belgilaydi."
+  },
+  {
+    "id": "FR-005",
+    "category": "frontend",
+    "level": "beginner",
+    "topic": "Tugma",
+    "text": "Amal bajaruvchi oddiy tugma uchun qaysi HTML elementi mos?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "span"
+      },
+      {
+        "id": "o2",
+        "text": "section"
+      },
+      {
+        "id": "o0",
+        "text": "button"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "button klaviatura va sichqon bilan boshqariladigan tayyor element."
+  },
+  {
+    "id": "FR-006",
+    "category": "frontend",
+    "level": "beginner",
+    "topic": "Forma",
+    "text": "Ko‘p satrli matn qayerga kiritiladi?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "label"
+      },
+      {
+        "id": "o0",
+        "text": "textarea"
+      },
+      {
+        "id": "o1",
+        "text": "select"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "textarea bir nechta satrni qabul qiladi."
+  },
+  {
+    "id": "FR-007",
+    "category": "frontend",
+    "level": "beginner",
+    "topic": "JavaScript",
+    "text": "Mantiqiy rost qiymati qanday yoziladi?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "true"
+      },
+      {
+        "id": "o1",
+        "text": "null"
+      },
+      {
+        "id": "o2",
+        "text": "false"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "true JavaScriptdagi rost mantiqiy qiymat."
+  },
+  {
+    "id": "FR-008",
+    "category": "frontend",
+    "level": "beginner",
+    "topic": "Ro‘yxat",
+    "text": "Tartib raqamli ro‘yxat qaysi teg bilan boshlanadi?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "ul"
+      },
+      {
+        "id": "o2",
+        "text": "li"
+      },
+      {
+        "id": "o0",
+        "text": "ol"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "ol tartiblangan ro‘yxatni belgilaydi."
+  },
+  {
+    "id": "FR-009",
+    "category": "frontend",
+    "level": "beginner",
+    "topic": "Bo‘shliq",
+    "text": "Element chegarasining ichidagi bo‘shliqni nima belgilaydi?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "outline"
+      },
+      {
+        "id": "o0",
+        "text": "padding"
+      },
+      {
+        "id": "o1",
+        "text": "margin"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "padding kontent va chegara oralig‘idir."
+  },
+  {
+    "id": "FR-010",
+    "category": "frontend",
+    "level": "beginner",
+    "topic": "Klaviatura",
+    "text": "Keyingi fokuslanadigan elementga odatda qaysi tugma o‘tkazadi?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Tab"
+      },
+      {
+        "id": "o1",
+        "text": "Esc"
+      },
+      {
+        "id": "o2",
+        "text": "Shift"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Tab tabiiy fokus tartibida oldinga yuradi."
+  },
+  {
+    "id": "FR-011",
+    "category": "frontend",
+    "level": "junior",
+    "topic": "Yorliq",
+    "text": "Input id=\"email\" bo‘lsa, label bosilganda shu maydon fokus olishi uchun nima yoziladi?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "type=\"email\""
+      },
+      {
+        "id": "o3",
+        "text": "value=\"email\""
+      },
+      {
+        "id": "o0",
+        "text": "for=\"email\""
+      },
+      {
+        "id": "o1",
+        "text": "name=\"email\""
+      }
+    ],
+    "correct": "o0",
+    "explanation": "label dagi for maydon id qiymatiga mos keladi."
+  },
+  {
+    "id": "FR-012",
+    "category": "frontend",
+    "level": "junior",
+    "topic": "DOM",
+    "text": "id=\"title\" elementini bitta CSS selektor bilan tanlang. Qaysi ifoda mos?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "document.querySelector('[name=title]')"
+      },
+      {
+        "id": "o0",
+        "text": "document.querySelector('#title')"
+      },
+      {
+        "id": "o1",
+        "text": "document.querySelector('.title')"
+      },
+      {
+        "id": "o2",
+        "text": "document.querySelector('title')"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "# selektori id orqali tanlaydi."
+  },
+  {
+    "id": "FR-013",
+    "category": "frontend",
+    "level": "junior",
+    "topic": "Standart amal",
+    "text": "Forma submit hodisasida sahifa qayta yuklanmasin. Handler nima chaqiradi?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "event.preventDefault()"
+      },
+      {
+        "id": "o1",
+        "text": "event.stopPropagation()"
+      },
+      {
+        "id": "o2",
+        "text": "form.reset()"
+      },
+      {
+        "id": "o3",
+        "text": "window.focus()"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "preventDefault yuborishning brauzer bajaradigan standart amalini bekor qiladi."
+  },
+  {
+    "id": "FR-014",
+    "category": "frontend",
+    "level": "junior",
+    "topic": "Moslashuv",
+    "text": "Faqat ekran eni 600px yoki kichik bo‘lganda qoida ishlasin. Qaysi media shart mos?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "(min-width: 600px)"
+      },
+      {
+        "id": "o2",
+        "text": "(height: 600px)"
+      },
+      {
+        "id": "o3",
+        "text": "(width: 601px)"
+      },
+      {
+        "id": "o0",
+        "text": "(max-width: 600px)"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "max-width chegarani ham qamrab oladi."
+  },
+  {
+    "id": "FR-015",
+    "category": "frontend",
+    "level": "junior",
+    "topic": "Flex",
+    "text": "Ustma-ust turgan flex elementlar orasida 12px masofa kerak. Qaysi xossa bevosita mos?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "width: 12px"
+      },
+      {
+        "id": "o3",
+        "text": "outline: 12px"
+      },
+      {
+        "id": "o0",
+        "text": "gap: 12px"
+      },
+      {
+        "id": "o1",
+        "text": "padding: 12px"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "gap qo‘shni flex elementlar orasiga joy beradi."
+  },
+  {
+    "id": "FR-016",
+    "category": "frontend",
+    "level": "junior",
+    "topic": "Massiv",
+    "text": "[2, 4, 6].map(x => x / 2) natijasi qanday?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "3"
+      },
+      {
+        "id": "o0",
+        "text": "[1, 2, 3]"
+      },
+      {
+        "id": "o1",
+        "text": "[2, 4, 6]"
+      },
+      {
+        "id": "o2",
+        "text": "[4, 8, 12]"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "map har bir elementga funksiyani qo‘llab yangi massiv yaratadi."
+  },
+  {
+    "id": "FR-017",
+    "category": "frontend",
+    "level": "junior",
+    "topic": "Matn chiqarish",
+    "text": "Izohdagi <b> sahifada harflar sifatida ko‘rinsin. Qaysi xossaga yozasiz?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "textContent"
+      },
+      {
+        "id": "o1",
+        "text": "innerHTML"
+      },
+      {
+        "id": "o2",
+        "text": "outerHTML"
+      },
+      {
+        "id": "o3",
+        "text": "className"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "textContent belgilarni HTML sifatida talqin qilmaydi."
+  },
+  {
+    "id": "FR-018",
+    "category": "frontend",
+    "level": "junior",
+    "topic": "Kataklar",
+    "text": "Grid ichida teng enli uchta ustun kerak. Qaysi qiymat mos?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "repeat(1, 3fr)"
+      },
+      {
+        "id": "o2",
+        "text": "3px auto"
+      },
+      {
+        "id": "o3",
+        "text": "1fr 2fr"
+      },
+      {
+        "id": "o0",
+        "text": "repeat(3, 1fr)"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "grid-template-columns uchun repeat uchta teng ulush yaratadi."
+  },
+  {
+    "id": "FR-019",
+    "category": "frontend",
+    "level": "junior",
+    "topic": "Majburiy maydon",
+    "text": "Bo‘sh input bilan standart forma yuborilmasin. Qaysi atribut mos?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "autocomplete"
+      },
+      {
+        "id": "o3",
+        "text": "readonly"
+      },
+      {
+        "id": "o0",
+        "text": "required"
+      },
+      {
+        "id": "o1",
+        "text": "placeholder"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "required qiymat kiritilishini brauzer tekshirishiga sabab bo‘ladi."
+  },
+  {
+    "id": "FR-020",
+    "category": "frontend",
+    "level": "junior",
+    "topic": "Rasm yuklash",
+    "text": "Uzun maqolaning pastidagi rasmlar ko‘rinishga yaqin kelganda yuklansin. Qaysi atribut mos?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "width=\"auto\""
+      },
+      {
+        "id": "o0",
+        "text": "loading=\"lazy\""
+      },
+      {
+        "id": "o1",
+        "text": "loading=\"eager\""
+      },
+      {
+        "id": "o2",
+        "text": "alt=\"lazy\""
+      }
+    ],
+    "correct": "o0",
+    "explanation": "lazy brauzerga ekrandan uzoq rasmlarni kechroq yuklashga imkon beradi."
+  },
+  {
+    "id": "FR-021",
+    "category": "frontend",
+    "level": "senior",
+    "topic": "Fokusni tiklash",
+    "text": "Dialogni tugma ochdi. Dialog yopilganda o‘sha tugma hali sahifada. Klaviatura foydalanuvchisi ishini qayerdan davom ettirsin?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Fokusni ochgan tugmaga qaytarish"
+      },
+      {
+        "id": "o1",
+        "text": "Fokusni body ga yuborish"
+      },
+      {
+        "id": "o2",
+        "text": "Har safar sahifa boshiga o‘tish"
+      },
+      {
+        "id": "o3",
+        "text": "Fokusni yashirin dialogda qoldirish"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Ochgan tugma ish jarayonidagi mantiqiy qaytish nuqtasi."
+  },
+  {
+    "id": "FR-022",
+    "category": "frontend",
+    "level": "senior",
+    "topic": "Poyga holati",
+    "text": "Qidiruvda eski so‘rov yangi so‘rovdan kech tugadi. Faqat oxirgi so‘rov natijasi chizilsin. Qaysi tekshiruv yetarli?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Javob HTTP 200 bo‘lsa chizish"
+      },
+      {
+        "id": "o2",
+        "text": "Qidiruv maydoni bo‘sh bo‘lmasa chizish"
+      },
+      {
+        "id": "o3",
+        "text": "So‘rovlar orasida 200 ms kutish"
+      },
+      {
+        "id": "o0",
+        "text": "Joriy so‘rov identifikatorini solishtirish"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Faqat eng yangi identifikator mos kelsa eskirgan javob ekran holatini almashtirmaydi."
+  },
+  {
+    "id": "FR-023",
+    "category": "frontend",
+    "level": "senior",
+    "topic": "Siljish",
+    "text": "Rasm kelguncha sahifa matni sakraydi. Rasm nisbati oldindan ma’lum. Qaysi yechim joyni avvaldan ajratadi?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Faqat siqish darajasini oshirish"
+      },
+      {
+        "id": "o3",
+        "text": "Rasm kelganda balandlikni o‘lchash"
+      },
+      {
+        "id": "o0",
+        "text": "En va balandlik nisbatini belgilash"
+      },
+      {
+        "id": "o1",
+        "text": "Pastdagi rasmlarni lazy yuklash"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Brauzer nisbat asosida rasm kelishidan oldin balandlik ajratadi."
+  },
+  {
+    "id": "FR-024",
+    "category": "frontend",
+    "level": "senior",
+    "topic": "Hodisalar",
+    "text": "Ro‘yxatga elementlar keyin ham qo‘shiladi. Har elementga tinglovchi qo‘shmasdan bosishni ushlash kerak. Qaysi usul mos?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Faqat dastlabki NodeList ni aylanib chiqish"
+      },
+      {
+        "id": "o0",
+        "text": "Ota elementda hodisani delegatsiya qilish"
+      },
+      {
+        "id": "o1",
+        "text": "Har bolaga render paytida tinglovchi qo‘yish"
+      },
+      {
+        "id": "o2",
+        "text": "Har qo‘shishda tugmalarni qayta tanlash"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Yuqoriga tarqalgan click hodisasidan nishonni ota elementda aniqlash mumkin."
+  },
+  {
+    "id": "FR-025",
+    "category": "frontend",
+    "level": "senior",
+    "topic": "Uzun ro‘yxat",
+    "text": "50 ming qatorning hammasi xotirada, ekranda 30 tasi ko‘rinadi. DOM tugunlarini kamaytirib aylantirishni saqlash kerak. Nima mos?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Ko‘rinadigan oralig‘ini render qilish"
+      },
+      {
+        "id": "o1",
+        "text": "Barcha qatorni chizib keyin yashirish"
+      },
+      {
+        "id": "o2",
+        "text": "Har qator rasmini kechroq yuklash"
+      },
+      {
+        "id": "o3",
+        "text": "Qatorlar CSS faylini siqish"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Virtual ro‘yxat faqat ko‘rinadigan qatorlar va kichik zaxirani DOMda saqlaydi."
+  },
+  {
+    "id": "FR-026",
+    "category": "frontend",
+    "level": "senior",
+    "topic": "Jonli xabar",
+    "text": "Forma saqlanganda ekran o‘quvchi qisqa tasdiqni aytsin, fokus maydonda qolsin. Qaysi yechim mos?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Tasdiqqa avtomatik fokus berish"
+      },
+      {
+        "id": "o2",
+        "text": "Fokusni birinchi maydonga qaytarish"
+      },
+      {
+        "id": "o3",
+        "text": "Tasdiqni input placeholderiga yozish"
+      },
+      {
+        "id": "o0",
+        "text": "Mavjud role=status hududini yangilash"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Status hududi fokusni ko‘chirmay yangilanishni e’lon qiladi."
+  },
+  {
+    "id": "FR-027",
+    "category": "frontend",
+    "level": "senior",
+    "topic": "Rasm tanlash",
+    "text": "Bir suratning turli enli nusxalari bor. Qurilma zichligi va joy eniga mosini brauzer tanlasin. Qaysi juftlik mos?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "width va height bilan joy ajratish"
+      },
+      {
+        "id": "o3",
+        "text": "loading va decoding ni sozlash"
+      },
+      {
+        "id": "o0",
+        "text": "srcset va sizes"
+      },
+      {
+        "id": "o1",
+        "text": "picture va yagona o‘lchamli src"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "srcset nomzodlarni, sizes esa ajratiladigan tasvir enini bildiradi."
+  },
+  {
+    "id": "FR-028",
+    "category": "frontend",
+    "level": "senior",
+    "topic": "Animatsiya",
+    "text": "Foydalanuvchi tizimda harakatni kamaytirishni tanlagan. Faqat shu holatda dekorativ animatsiyani to‘xtatish kerak. Nima mos?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Tab fokusi kelganda to‘xtatish"
+      },
+      {
+        "id": "o0",
+        "text": "prefers-reduced-motion so‘rovi"
+      },
+      {
+        "id": "o1",
+        "text": "Faqat sensor ekranlarda o‘chirish"
+      },
+      {
+        "id": "o2",
+        "text": "Kichik ekranlarda davomiylikni qisqartirish"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Bu media shart operatsion tizimdagi harakat afzalligini ifodalaydi."
+  },
+  {
+    "id": "FR-029",
+    "category": "frontend",
+    "level": "senior",
+    "topic": "Asosiy oqim",
+    "text": "Uzun hisoblash tugma bosilishlarini kechiktiryapti. Hisob DOMga tegmaydi va brauzerda qolishi shart. Qayerda bajarasiz?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Web Worker ichida"
+      },
+      {
+        "id": "o1",
+        "text": "Hisobni sinxron click handlerga ko‘chirish"
+      },
+      {
+        "id": "o2",
+        "text": "Hisobni bir martalik setTimeout ichida bajarish"
+      },
+      {
+        "id": "o3",
+        "text": "Har render oldidan hisobni takrorlash"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Worker hisobni alohida oqimda bajarib asosiy oqimni bo‘shatadi."
+  },
+  {
+    "id": "FR-030",
+    "category": "frontend",
+    "level": "senior",
+    "topic": "Xatoni bog‘lash",
+    "text": "Formada uchta maydon bor, bittasida xato. Fokus shu maydonga kelganda izoh ham o‘qilsin. Qaysi yechim mos?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Xatoni faqat qizil rangda ko‘rsatish"
+      },
+      {
+        "id": "o2",
+        "text": "Izohni sahifa title iga yozish"
+      },
+      {
+        "id": "o3",
+        "text": "Barcha label ni o‘chirish"
+      },
+      {
+        "id": "o0",
+        "text": "aria-describedby bilan xato matniga bog‘lash"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Maydonga bog‘langan tavsif fokus kelganda yordamchi texnologiyaga uzatiladi."
+  },
+  {
+    "id": "BA-001",
+    "category": "backend",
+    "level": "beginner",
+    "topic": "HTTP",
+    "text": "Ma’lumotni o‘qish uchun odatda qaysi HTTP usuli ishlatiladi?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "GET"
+      },
+      {
+        "id": "o1",
+        "text": "DELETE"
+      },
+      {
+        "id": "o2",
+        "text": "PATCH"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "GET resurs tasvirini olish uchun ishlatiladi."
+  },
+  {
+    "id": "BA-002",
+    "category": "backend",
+    "level": "beginner",
+    "topic": "API",
+    "text": "API mijozga nimani beradi?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Monitor yorqinligini"
+      },
+      {
+        "id": "o2",
+        "text": "Klaviatura turini"
+      },
+      {
+        "id": "o0",
+        "text": "Dastur bilan aloqa qoidalarini"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "API dasturlar qanday so‘rov va javob almashishini belgilaydi."
+  },
+  {
+    "id": "BA-003",
+    "category": "backend",
+    "level": "beginner",
+    "topic": "JSON",
+    "text": "JSON obyektining kaliti qanday yoziladi?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Faqat true"
+      },
+      {
+        "id": "o0",
+        "text": "Qo‘shtirnoqli satr"
+      },
+      {
+        "id": "o1",
+        "text": "Faqat butun son"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Obyekt kalitlari qo‘shtirnoqli matn bo‘ladi."
+  },
+  {
+    "id": "BA-004",
+    "category": "backend",
+    "level": "beginner",
+    "topic": "Baza",
+    "text": "Jadvaldagi bitta yozuv nima deb ataladi?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Qator"
+      },
+      {
+        "id": "o1",
+        "text": "Ustun"
+      },
+      {
+        "id": "o2",
+        "text": "Indeks"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Qator bitta yozuvning maydonlarini birlashtiradi."
+  },
+  {
+    "id": "BA-005",
+    "category": "backend",
+    "level": "beginner",
+    "topic": "Kalit",
+    "text": "Qatorni yagona aniqlaydigan maydon nima?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Izoh"
+      },
+      {
+        "id": "o2",
+        "text": "Sarlavha"
+      },
+      {
+        "id": "o0",
+        "text": "Birlamchi kalit"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Birlamchi kalit qiymati jadvalda yozuvni ajratadi."
+  },
+  {
+    "id": "BA-006",
+    "category": "backend",
+    "level": "beginner",
+    "topic": "Validatsiya",
+    "text": "Kiritilgan qiymat qoidaga mosligini tekshirish nima?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Keshlash"
+      },
+      {
+        "id": "o0",
+        "text": "Validatsiya"
+      },
+      {
+        "id": "o1",
+        "text": "Arxivlash"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Validatsiya qiymat shakli yoki diapazonini tekshiradi."
+  },
+  {
+    "id": "BA-007",
+    "category": "backend",
+    "level": "beginner",
+    "topic": "Autentifikatsiya",
+    "text": "Hisobga kirishda shaxsni tekshirish nima?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Autentifikatsiya"
+      },
+      {
+        "id": "o1",
+        "text": "Saralash"
+      },
+      {
+        "id": "o2",
+        "text": "Guruhlash"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Autentifikatsiya foydalanuvchining kimligini tekshiradi."
+  },
+  {
+    "id": "BA-008",
+    "category": "backend",
+    "level": "beginner",
+    "topic": "Kesh",
+    "text": "Tez qayta foydalanish uchun saqlangan nusxa nima?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Navbat"
+      },
+      {
+        "id": "o2",
+        "text": "Sxema"
+      },
+      {
+        "id": "o0",
+        "text": "Kesh"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Kesh natijani qayta hisoblash yoki olish xarajatini kamaytiradi."
+  },
+  {
+    "id": "BA-009",
+    "category": "backend",
+    "level": "beginner",
+    "topic": "Jurnal",
+    "text": "Serverdagi xatolar odatda qayerga qayd etiladi?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Ikonkaga"
+      },
+      {
+        "id": "o0",
+        "text": "Jurnalga"
+      },
+      {
+        "id": "o1",
+        "text": "Shriftga"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Jurnal vaqt va diagnostika tafsilotlarini saqlaydi."
+  },
+  {
+    "id": "BA-010",
+    "category": "backend",
+    "level": "beginner",
+    "topic": "Holat kodi",
+    "text": "Resurs topilmaganda qaysi HTTP kodi mos?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "404"
+      },
+      {
+        "id": "o1",
+        "text": "200"
+      },
+      {
+        "id": "o2",
+        "text": "201"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "404 so‘ralgan resurs topilmaganini bildiradi."
+  },
+  {
+    "id": "BA-011",
+    "category": "backend",
+    "level": "junior",
+    "topic": "Yaratish",
+    "text": "POST yangi buyurtma yaratdi. Yaratilgan resursni bildiradigan kod qaysi?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "304"
+      },
+      {
+        "id": "o3",
+        "text": "401"
+      },
+      {
+        "id": "o0",
+        "text": "201"
+      },
+      {
+        "id": "o1",
+        "text": "204"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "201 Created yangi resurs yaratilganini bildiradi."
+  },
+  {
+    "id": "BA-012",
+    "category": "backend",
+    "level": "junior",
+    "topic": "Satr filtri",
+    "text": "users jadvalidan faqat active=1 qatorlar kerak. Qaysi SQL qismi mos?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "GROUP BY active"
+      },
+      {
+        "id": "o0",
+        "text": "WHERE active=1"
+      },
+      {
+        "id": "o1",
+        "text": "ORDER BY active"
+      },
+      {
+        "id": "o2",
+        "text": "LIMIT 1"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "WHERE shartga mos qatorlarni tanlaydi."
+  },
+  {
+    "id": "BA-013",
+    "category": "backend",
+    "level": "junior",
+    "topic": "Noyob qiymat",
+    "text": "Bazaga bir email ikki marta yozilmasin. Qaysi cheklov mos?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "UNIQUE"
+      },
+      {
+        "id": "o1",
+        "text": "DEFAULT"
+      },
+      {
+        "id": "o2",
+        "text": "ORDER BY"
+      },
+      {
+        "id": "o3",
+        "text": "LIMIT"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "UNIQUE bir xil qiymatli ikkinchi yozuvni baza darajasida rad etadi."
+  },
+  {
+    "id": "BA-014",
+    "category": "backend",
+    "level": "junior",
+    "topic": "Parametr",
+    "text": "Ismda apostrof bo‘lishi mumkin. SQLite so‘roviga ismni qanday uzatasiz?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "SQL matniga qo‘shish"
+      },
+      {
+        "id": "o2",
+        "text": "Apostrofli ismlarni tashlash"
+      },
+      {
+        "id": "o3",
+        "text": "Ismni ustun nomi qilish"
+      },
+      {
+        "id": "o0",
+        "text": "Parametr sifatida bog‘lash"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Bog‘langan parametr qiymatni SQL sintaksisidan ajratadi."
+  },
+  {
+    "id": "BA-015",
+    "category": "backend",
+    "level": "junior",
+    "topic": "Avtorizatsiya",
+    "text": "Hisob tizimga kirgan, lekin hujjatni tahrirlash huquqi yo‘q. Qaysi kod mos?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "201"
+      },
+      {
+        "id": "o3",
+        "text": "301"
+      },
+      {
+        "id": "o0",
+        "text": "403"
+      },
+      {
+        "id": "o1",
+        "text": "200"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "403 tushunilgan amal uchun ruxsat yetishmasligini bildiradi."
+  },
+  {
+    "id": "BA-016",
+    "category": "backend",
+    "level": "junior",
+    "topic": "Chegara",
+    "text": "API yoshni 0–120 oralig‘ida qabul qiladi. Mijoz 135 yubordi. Qayerda qoida majburiy tekshiriladi?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Faqat hujjatda"
+      },
+      {
+        "id": "o0",
+        "text": "Serverda saqlashdan oldin"
+      },
+      {
+        "id": "o1",
+        "text": "Faqat HTML maydonida"
+      },
+      {
+        "id": "o2",
+        "text": "Faqat mobil klaviaturada"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Barcha mijozlardan kelgan so‘rovlar server tekshiruvidan o‘tishi kerak."
+  },
+  {
+    "id": "BA-017",
+    "category": "backend",
+    "level": "junior",
+    "topic": "Bog‘lanish",
+    "text": "Buyurtma mavjud mijozga tegishli bo‘lsin. Qaysi baza cheklovi mos?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Tashqi kalit"
+      },
+      {
+        "id": "o1",
+        "text": "Standart sana"
+      },
+      {
+        "id": "o2",
+        "text": "Jami hisoblagich"
+      },
+      {
+        "id": "o3",
+        "text": "Matn uzunligi"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Tashqi kalit boshqa jadvaldagi mavjud yozuvni talab qiladi."
+  },
+  {
+    "id": "BA-018",
+    "category": "backend",
+    "level": "junior",
+    "topic": "Vaqt tugashi",
+    "text": "Tashqi servis javobsiz qoldi. Ishchi cheksiz kutmasligi uchun nima sozlanadi?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Log rangi"
+      },
+      {
+        "id": "o2",
+        "text": "Jadval nomi"
+      },
+      {
+        "id": "o3",
+        "text": "Javob shrifti"
+      },
+      {
+        "id": "o0",
+        "text": "So‘rov timeout qiymati"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Timeout kutish muddatini chegaralaydi."
+  },
+  {
+    "id": "BA-019",
+    "category": "backend",
+    "level": "junior",
+    "topic": "Sahifalash",
+    "text": "API dastlabki sahifada 20 ta yozuv qaytarishi kerak. SQLda sonni nima cheklaydi?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "OFFSET 20"
+      },
+      {
+        "id": "o3",
+        "text": "COUNT(*)"
+      },
+      {
+        "id": "o0",
+        "text": "LIMIT 20"
+      },
+      {
+        "id": "o1",
+        "text": "ORDER BY 20"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "LIMIT natijadagi qatorlar soniga chegara qo‘yadi."
+  },
+  {
+    "id": "BA-020",
+    "category": "backend",
+    "level": "junior",
+    "topic": "Kontent turi",
+    "text": "Server JSON javob qaytaryapti. Qaysi Content-Type mos?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "audio/mpeg"
+      },
+      {
+        "id": "o0",
+        "text": "application/json"
+      },
+      {
+        "id": "o1",
+        "text": "text/css"
+      },
+      {
+        "id": "o2",
+        "text": "image/png"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Media turi mijozga tanani JSON sifatida talqin qilishni bildiradi."
+  },
+  {
+    "id": "BA-021",
+    "category": "backend",
+    "level": "senior",
+    "topic": "Tranzaksiya",
+    "text": "Bir balansdan yechish va boshqasiga qo‘shish birga bajarilishi shart. Ikkinchi yozuv xato qilsa nima kerak?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Ikkisini bir tranzaksiyada rollback qilish"
+      },
+      {
+        "id": "o1",
+        "text": "Birinchisini avval commit qilish"
+      },
+      {
+        "id": "o2",
+        "text": "Faqat mijozga xato qaytarish"
+      },
+      {
+        "id": "o3",
+        "text": "Ikki yozuvni alohida navbatlash"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Bitta tranzaksiya ikkala o‘zgarishni birga tasdiqlaydi yoki bekor qiladi."
+  },
+  {
+    "id": "BA-022",
+    "category": "backend",
+    "level": "senior",
+    "topic": "Idempotentlik",
+    "text": "Buyurtma saqlandi, javob yo‘lda yo‘qoldi. Takroriy POST o‘sha buyurtmani qaytarsin. Nima mos?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Har so‘rovga yangi buyurtma"
+      },
+      {
+        "id": "o2",
+        "text": "Faqat mijozda tugmani yashirish"
+      },
+      {
+        "id": "o3",
+        "text": "Faqat vaqtni solishtirish"
+      },
+      {
+        "id": "o0",
+        "text": "Noyob so‘rov kaliti va natijani atomar saqlash"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Barqaror kalit takrorni topadi va saqlangan natijani qaytaradi."
+  },
+  {
+    "id": "BA-023",
+    "category": "backend",
+    "level": "senior",
+    "topic": "Ombor qoldig‘i",
+    "text": "Omborda bitta mahsulot qoldi. Parallel ikki xarid manfiy qoldiq bermasligi kerak. Qaysi yozuv mos?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Tugmani bir soniya yopish"
+      },
+      {
+        "id": "o3",
+        "text": "Javoblarni alifbo bo‘yicha tartiblash"
+      },
+      {
+        "id": "o0",
+        "text": "Qoldiq musbat sharti bilan atomar kamaytirish"
+      },
+      {
+        "id": "o1",
+        "text": "Avval ikki mijozda qoldiqni o‘qish"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Shartli UPDATE o‘zgartirgan qatorlar soni xarid muvaffaqiyatini ko‘rsatadi."
+  },
+  {
+    "id": "BA-024",
+    "category": "backend",
+    "level": "senior",
+    "topic": "Kesh kaliti",
+    "text": "Ikki tashkilotda bir xil hujjat raqamlari bor. Vakolat avval tekshiriladi. Keshda aralashishni nima oldini oladi?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Faqat kun sanasi"
+      },
+      {
+        "id": "o0",
+        "text": "Kalitga tashkilot va hujjat ID sini qo‘shish"
+      },
+      {
+        "id": "o1",
+        "text": "Faqat hujjat raqami"
+      },
+      {
+        "id": "o2",
+        "text": "Faqat javob hajmi"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Ikkala identifikator tashkilot doirasidagi resursni ajratadi."
+  },
+  {
+    "id": "BA-025",
+    "category": "backend",
+    "level": "senior",
+    "topic": "Yo‘qolgan tahrir",
+    "text": "Ikki muharrir bir versiyani ochdi. Eskirgan saqlash ikkinchi tahrirni bosmasin. Nima mos?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "Versiyaga shartli UPDATE va konflikt javobi"
+      },
+      {
+        "id": "o1",
+        "text": "Har doim oxirgi yozuvni saqlash"
+      },
+      {
+        "id": "o2",
+        "text": "Ikkala ismni loglash"
+      },
+      {
+        "id": "o3",
+        "text": "Faqat GET ni keshlash"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Kutilgan versiya o‘zgargan bo‘lsa yangilash hech bir qatorga tegmaydi."
+  },
+  {
+    "id": "BA-026",
+    "category": "backend",
+    "level": "senior",
+    "topic": "Barqaror sahifa",
+    "text": "Lenta yangilanmoqda, vaqtlar teng kelishi mumkin. Keyingi sahifani oxirgi yozuvdan aniq davom ettirish kerak. Qaysi kursor mos?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Faqat kun"
+      },
+      {
+        "id": "o2",
+        "text": "Faqat sahifa hajmi"
+      },
+      {
+        "id": "o3",
+        "text": "Faqat umumiy yozuv soni"
+      },
+      {
+        "id": "o0",
+        "text": "Vaqt va noyob ID juftligi"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Saralashdagi noyob ikkilamchi kalit teng vaqtlarni ham qat’iy tartiblaydi."
+  },
+  {
+    "id": "BA-027",
+    "category": "backend",
+    "level": "senior",
+    "topic": "Xabar navbati",
+    "text": "Buyurtma va xabarnoma turli tizimda. Commitdan keyin jarayon uzilsa ham jo‘natish vazifasi saqlansin. Nima mos?",
+    "options": [
+      {
+        "id": "o2",
+        "text": "Commitdan so‘ng faqat ekranga yozish"
+      },
+      {
+        "id": "o3",
+        "text": "Xabarni mijozga topshirish"
+      },
+      {
+        "id": "o0",
+        "text": "Buyurtma bilan outbox yozuvini bir tranzaksiyada saqlash"
+      },
+      {
+        "id": "o1",
+        "text": "Avval xotirada bayroq qo‘yish"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Outbox bazada saqlanadi va alohida ishchi uni qayta ishlashi mumkin."
+  },
+  {
+    "id": "BA-028",
+    "category": "backend",
+    "level": "senior",
+    "topic": "Korrelyatsiya",
+    "text": "Bitta so‘rov uchta xizmatdan o‘tadi. Tokenni jurnalga yozmasdan izlarini bog‘lash kerak. Qaysi qiymat mos?",
+    "options": [
+      {
+        "id": "o3",
+        "text": "Faqat HTTP usuli"
+      },
+      {
+        "id": "o0",
+        "text": "Xizmatlararo uzatiladigan trace ID"
+      },
+      {
+        "id": "o1",
+        "text": "Foydalanuvchi paroli"
+      },
+      {
+        "id": "o2",
+        "text": "Har xizmatda aloqasiz satr"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Bir xil trace ID turli xizmatlardagi hodisalarni bog‘laydi."
+  },
+  {
+    "id": "BA-029",
+    "category": "backend",
+    "level": "senior",
+    "topic": "Indeks",
+    "text": "Yirik jadvalda tenant_id tengligi bilan filtrlab created_at bo‘yicha saralaysiz. Qaysi oddiy B-tree indeks eng mos?",
+    "options": [
+      {
+        "id": "o0",
+        "text": "tenant_id, created_at"
+      },
+      {
+        "id": "o1",
+        "text": "Faqat tasodifiy uuid"
+      },
+      {
+        "id": "o2",
+        "text": "Faqat tavsif matni"
+      },
+      {
+        "id": "o3",
+        "text": "created_at, tavsif"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Avval tenglik bo‘yicha toraytirilib, shu guruh ichida vaqt tartibidan foydalaniladi."
+  },
+  {
+    "id": "BA-030",
+    "category": "backend",
+    "level": "senior",
+    "topic": "Ortiqcha yuk",
+    "text": "Tashqi servis 429 va Retry-After: 20 qaytardi. Vazifa xavfsiz takrorlanadi va urinishlar cheklangan. Qachon qayta yuborasiz?",
+    "options": [
+      {
+        "id": "o1",
+        "text": "Darhol parallel ikki marta"
+      },
+      {
+        "id": "o2",
+        "text": "Har millisekundda"
+      },
+      {
+        "id": "o3",
+        "text": "Darhol boshqa nom bilan"
+      },
+      {
+        "id": "o0",
+        "text": "Kamida 20 soniyadan keyin"
+      }
+    ],
+    "correct": "o0",
+    "explanation": "Retry-After xizmat so‘ragan minimal kutishni bildiradi."
+  }
+]
