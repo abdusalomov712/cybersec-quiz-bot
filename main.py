@@ -5,6 +5,7 @@ import os
 import threading
 from contextlib import suppress
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 from aiogram import Bot, Dispatcher, F
 from aiogram.types import (
     Message,
@@ -22,12 +23,37 @@ from services import admin_data, generator, features
 from services.bank import seed_bank
 from keyboards import go, chunks, view, button as b
 
+BASE_DIR = Path(__file__).resolve().parent
+
+
+def _resolve_index_html() -> Path | None:
+    candidates = [
+        BASE_DIR / "index.html",
+        BASE_DIR / "webapp" / "index.html",
+    ]
+    for path in candidates:
+        if path.is_file():
+            return path
+    return None
+
 
 class _KeepAliveHandler(BaseHTTPRequestHandler):
     def do_GET(self):
-        self.send_response(200)
-        self.end_headers()
-        self.wfile.write(b"Bot is running!")
+        html_path = _resolve_index_html()
+        if html_path:
+            content = html_path.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(content)))
+            self.end_headers()
+            self.wfile.write(content)
+        else:
+            body = b"Bot is running!"
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
 
     def log_message(self, format, *args):
         pass
@@ -124,19 +150,26 @@ def dispatcher(db):
         try:
             if cmd == "/admin":
                 v = await admin.route(db, uid, go("admin"), bot)
-            elif cmd == "/start" and len(parts)>1 and parts[1].startswith("ref_"):
+            elif cmd == "/start" and len(parts) > 1 and parts[1].startswith("ref_"):
                 if first:
-                    try: features.record_referral(db, int(parts[1][4:]), uid)
-                    except ValueError: pass
+                    try:
+                        features.record_referral(db, int(parts[1][4:]), uid)
+                    except ValueError:
+                        pass
                 v = user.home(db, uid, user.greeting(name, who.username))
             elif cmd == "/cancel":
-                db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,0)",(uid,))
+                db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,0)", (uid,))
                 db.form(uid, {})
                 v = admin.menu() if uid in ADMINS else user.home(db, uid)
-            elif cmd != "/start" and db.rows("SELECT active FROM tutor_state WHERE uid=? AND active=1",(uid,)):
-                db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,0)",(uid,))
+            elif cmd != "/start" and db.rows(
+                "SELECT active FROM tutor_state WHERE uid=? AND active=1", (uid,)
+            ):
+                db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,0)", (uid,))
                 answer = await asyncio.to_thread(features.tutor_answer, txt)
-                v = view("🤖 AI ustoz\n\n"+answer, [[b("❓ Yana savol berish", "tutor")],[b("🏠 Bosh menyu", "home")]])
+                v = view(
+                    "🤖 AI ustoz\n\n" + answer,
+                    [[b("❓ Yana savol berish", "tutor")], [b("🏠 Bosh menyu", "home")]],
+                )
             elif cmd != "/start" and uid in ADMINS and db.form(uid):
                 admin.guard(uid, True)
                 records = None
