@@ -19,6 +19,8 @@ BADGES = [
     ("referral_3", "🤝 Ustoz-elchi", "3 do‘st taklif qiling"),
 ]
 
+PASS_THRESHOLD = 0.70
+
 
 def today():
     return now().date().isoformat()
@@ -157,29 +159,59 @@ def stats_text(db, uid):
     )
 
 
+def completed_levels(db, uid, cat):
+    passed = set()
+    for rr in db.rows(
+        "SELECT r,lvl FROM runs WHERE uid=? AND cat=? AND mode='normal' AND state='done'",
+        (uid, cat),
+    ):
+        score = db.rows(
+            "SELECT count(*) n,coalesce(sum(ok),0) good FROM answers WHERE r=?", (rr["r"],)
+        )[0]
+        if score["n"] and (score["good"] / score["n"]) >= PASS_THRESHOLD:
+            passed.add(rr["lvl"])
+    return passed
+
+
+def unlocked_levels(db, uid, cat):
+    passed = completed_levels(db, uid, cat)
+    allowed = {"beginner"}
+    if "beginner" in passed:
+        allowed.add("junior")
+    if "junior" in passed:
+        allowed.add("senior")
+    return allowed, passed
+
+
+def can_enter_level(db, uid, cat, lvl):
+    if lvl not in LEVELS:
+        return False, "Noma'lum daraja."
+    allowed, _ = unlocked_levels(db, uid, cat)
+    if lvl in allowed:
+        return True, ""
+    prev_lvl = "beginner" if lvl == "junior" else "junior"
+    return (
+        False,
+        f"🔒 {LEVELS[lvl]} darajasi hali yopiq. Avval {LEVELS[prev_lvl]} darajasini kamida 70% natija bilan yakunlang.",
+    )
+
+
 def path_text(db, uid):
-    out = ["🎓 O‘quv yo‘li", "Har yo‘nalishda Beginner → Junior → Senior tartibida o‘ting."]
+    out = [
+        "🎓 O‘quv yo‘li",
+        "Har yo‘nalishda Beginner → Junior → Senior tartibida (kamida 70% natija bilan) o‘ting.",
+    ]
     for cat, title in CATS.items():
-        completed = set()
-        for rr in db.rows(
-            "SELECT r,lvl FROM runs WHERE uid=? AND cat=? AND mode='normal' AND state='done'",
-            (uid, cat),
-        ):
-            score = db.rows(
-                "SELECT count(*) n,coalesce(sum(ok),0) good FROM answers WHERE r=?", (rr["r"],)
-            )[0]
-            if score["n"] and score["good"] / score["n"] >= 0.70:
-                completed.add(rr["lvl"])
-        unlocked = "beginner"
-        if "beginner" in completed:
-            unlocked = "junior"
-        if "junior" in completed:
-            unlocked = "senior"
+        allowed, passed = unlocked_levels(db, uid, cat)
         out.append("\n" + title)
         for lvl, lname in LEVELS.items():
-            out.append(
-                ("✅ " if lvl in completed else "🔓 " if lvl == unlocked else "🔒 ") + lname
-            )
+            if lvl in passed:
+                mark = "✅ "
+            elif lvl in allowed:
+                mark = "🔓 "
+            else:
+                mark = "🔒 "
+            out.append(mark + lname)
     return "\n".join(out)
 
 

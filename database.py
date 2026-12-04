@@ -1,7 +1,9 @@
 import sqlite3
 import json
 import secrets
+import time
 from contextlib import contextmanager
+from pathlib import Path
 from config import PATH
 from services.bank import seed_bank, validate, norm
 
@@ -39,6 +41,7 @@ CREATE TABLE IF NOT EXISTS tutor_limits(uid INTEGER PRIMARY KEY,window_start REA
 CREATE TABLE IF NOT EXISTS user_prefs(uid INTEGER PRIMARY KEY,language TEXT DEFAULT 'uz-Latn',streak_reminders INTEGER DEFAULT 1,freeze_count INTEGER DEFAULT 2,timezone TEXT DEFAULT 'Asia/Tashkent');
 CREATE TABLE IF NOT EXISTS spaced_repetition(uid INTEGER,q TEXT,due TEXT,interval INTEGER DEFAULT 1,ease REAL DEFAULT 2.5,PRIMARY KEY(uid,q));
 CREATE TABLE IF NOT EXISTS duels(id TEXT PRIMARY KEY,inviter INTEGER,invitee INTEGER,questions TEXT,state TEXT,created TEXT,ends TEXT,winner INTEGER);
+CREATE TABLE IF NOT EXISTS duel_progress(duel_id TEXT NOT NULL,uid INTEGER NOT NULL,pos INTEGER NOT NULL DEFAULT 1,correct_count INTEGER NOT NULL DEFAULT 0,total_ms INTEGER NOT NULL DEFAULT 0,last_shown_at TEXT,finished INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(duel_id,uid));
 CREATE TABLE IF NOT EXISTS duel_answers(duel TEXT,uid INTEGER,pos INTEGER,choice INTEGER,ok INTEGER,stamp TEXT,PRIMARY KEY(duel,uid,pos));
 CREATE TABLE IF NOT EXISTS certificates(id INTEGER PRIMARY KEY,uid INTEGER,cat TEXT,lvl TEXT,score INTEGER,issued TEXT,path TEXT);
 CREATE TABLE IF NOT EXISTS daily_reminders(uid INTEGER,day TEXT,sent INTEGER DEFAULT 0,PRIMARY KEY(uid,day));
@@ -51,8 +54,6 @@ CREATE TABLE IF NOT EXISTS tournament_config(week TEXT PRIMARY KEY,starts TEXT,e
 
 class Store:
     def __init__(self, path=PATH):
-        from pathlib import Path
-
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         # WAL improves concurrent reader/writer behaviour; every operation owns its connection.
@@ -163,7 +164,6 @@ class Store:
             return first
 
     def token(self, uid, action):
-        import time
         body = dump(action)
         with self.tx() as c:
             now_ts = int(time.time())
@@ -171,12 +171,16 @@ class Store:
             # Bound growth even if a deployment has legacy non-expiring rows.
             c.execute("DELETE FROM buttons WHERE rowid IN (SELECT rowid FROM buttons ORDER BY rowid DESC LIMIT -1 OFFSET 50000)")
             row = c.execute(
-                "SELECT token FROM buttons WHERE uid=? AND action=? AND (expires IS NULL OR expires>?)", (uid, body, now_ts)
+                "SELECT token FROM buttons WHERE uid=? AND action=? AND (expires IS NULL OR expires>?)",
+                (uid, body, now_ts),
             ).fetchone()
             if row:
                 return row[0]
             key = secrets.token_urlsafe(9)
-            c.execute("INSERT INTO buttons(token,uid,action,expires) VALUES(?,?,?,?)", (key, uid, body, now_ts + 7*86400))
+            c.execute(
+                "INSERT INTO buttons(token,uid,action,expires) VALUES(?,?,?,?)",
+                (key, uid, body, now_ts + 7 * 86400),
+            )
             return key
 
     def resolve(self, uid, key):

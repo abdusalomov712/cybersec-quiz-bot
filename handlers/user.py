@@ -1,6 +1,7 @@
+from contextlib import suppress
 from config import CATS, LEVELS, ADMINS, REQUIRE, CHANNEL, JOIN
 from keyboards import button as b, go, view, View, back, page_rows
-from services import quiz as game, reports as rep, admin_data as data, features as feat
+from services import quiz as game, reports as rep, admin_data as data, features as feat, duel as duel_svc
 
 
 def greeting(name, username):
@@ -35,9 +36,9 @@ def home(db, uid, title="🏠 Bosh menyu"):
     rows += [
         buttons[:2], buttons[2:],
         [b("🔥 Kunlik vazifa", "daily"), b("🎓 O‘quv yo‘li", "learning_path")],
+        [b("⚔️ 1v1 Duel", "duel_menu"), b("🏆 Turnir", "tournament")],
         [b("🏅 Medallar", "badges"), b("📊 Statistika", "stats")],
-        [b("🏆 Turnir", "tournament"), b("🤖 AI ustoz", "tutor")],
-        [b("👥 Do‘st taklif qilish", "referral")],
+        [b("🤖 AI ustoz", "tutor"), b("👥 Do‘st taklif qilish", "referral")],
         [b("👤 Profilim", "profile"), b("🏆 Haftalik reyting", "board")],
     ]
     if uid in ADMINS:
@@ -115,45 +116,210 @@ def display(db, uid, r):
 
 async def route(db, uid, a, bot):
     name = a["name"]
+    if name != "tutor":
+        with suppress(Exception):
+            db.write("DELETE FROM tutor_state WHERE uid=?", (uid,))
+
     if name == "home":
         return home(db, uid)
+
+    if name == "duel_menu":
+        rows = [
+            [b(f"⚔️ {title}", "duel_pick_lvl", cat=cat) for cat, title in list(CATS.items())[:2]],
+            [b(f"⚔️ {title}", "duel_pick_lvl", cat=cat) for cat, title in list(CATS.items())[2:]],
+            [b("🏠 Bosh menyu", "home")],
+        ]
+        return view(
+            "⚔️ 1v1 Duel\n\nYo‘nalishni tanlang. Do‘stingizga maxsus havola yuborasiz — ikkalangiz bir xil savollarni vaqtga qarshi ishlaysiz!",
+            rows,
+        )
+
+    if name == "duel_pick_lvl":
+        cat = a["cat"]
+        rows = [
+            [b(lname, "duel_create", cat=cat, lvl=lvl)]
+            for lvl, lname in LEVELS.items()
+        ] + [[b("⬅️ Orqaga", "duel_menu"), b("🏠 Bosh menyu", "home")]]
+        return view(f"⚔️ {CATS[cat]}\n\nDuel darajasini tanlang:", rows)
+
+    if name == "duel_create":
+        ok, info, d_info = duel_svc.create_duel(db, uid, a["cat"], a["lvl"])
+        if not ok or not d_info:
+            return view(info, [[b("⚔️ 1v1 Duel", "duel_menu")], [b("🏠 Bosh menyu", "home")]])
+        me = await bot.get_me()
+        invite_link = f"https://t.me/{me.username}?start=duel_{d_info['id']}"
+        return view(
+            f"⚔️ Duel yaratildi! ({d_info['n']} ta savol)\n\n"
+            f"Do‘stingizga shu havolani yuboring:\n{invite_link}\n\n"
+            "Do‘stingiz kirgach yoki hozirning o‘zidayoq duelni boshlashingiz mumkin:",
+            [
+                [b("▶️ Duelni boshlash", "duel_screen", did=d_info["id"])],
+                [b("🔄 Holatni tekshirish", "duel_screen", did=d_info["id"])],
+                [b("🏠 Bosh menyu", "home")],
+            ],
+        )
+
+    if name == "duel_screen":
+        did = str(a["did"])
+        scr = duel_svc.current_screen(db, did, uid)
+        if scr["status"] == "finished_user":
+            summary = duel_svc.format_summary(db, did)
+            return view(
+                summary,
+                [
+                    [b("🔄 Yangilash", "duel_screen", did=did)],
+                    [b("⚔️ Yangi duel", "duel_menu"), b("🏠 Bosh menyu", "home")],
+                ],
+            )
+        q = scr["question"]
+        pos = scr["prog"]["pos"]
+        total_q = scr["total_q"]
+        opts = q.get("options") or []
+        lines = [
+            f"⚔️ 1v1 Duel · Savol {pos}/{total_q}",
+            f"⏱ To‘g‘ri javoblar: {scr['prog']['correct_count']} · Vaqt: {scr['prog']['total_ms']/1000:.1f}s",
+            "",
+            q["text"],
+            "",
+        ]
+        btn_rows = []
+        for idx, opt in enumerate(opts):
+            letter = chr(65 + idx)
+            lines.append(f"{letter}) {opt['text']}")
+            btn_rows.append([b(f"{letter}", "duel_ans", did=did, pos=pos, i=idx)])
+        if len(btn_rows) == 4:
+            btn_rows = [[r[0] for r in btn_rows]]
+        btn_rows.append([b("🏠 Bosh menyu", "home")])
+        return view("\n".join(lines), btn_rows)
+
+    if name == "duel_ans":
+        did = str(a["did"])
+        pos = int(a["pos"])
+        choice = int(a["i"])
+        res = duel_svc.submit_answer(db, did, uid, pos, choice)
+        if not res.get("accepted"):
+            return await route(db, uid, {"name": "duel_screen", "did": did}, bot)
+
+        sec = res["elapsed_ms"] / 1000.0
+        verdict = (
+            f"{'✅ To‘g‘ri!' if res['ok'] else '❌ Xato!'}\n"
+            f"⏱ Sarflangan vaqt: {sec:.2f}s\n"
+            f"To‘g‘ri javob: {res['correct_option']}"
+            + (f"\nIzoh: {res['explanation']}" if res.get("explanation") else "")
+        )
+
+        if res["both_done"]:
+            summary = duel_svc.format_summary(db, did)
+            p1 = res["duel"]["inviter"]
+            p2 = res["duel"]["invitee"]
+            other_uid = p2 if uid == p1 else p1
+            if other_uid:
+                with suppress(Exception):
+                    await bot.send_message(
+                        other_uid,
+                        "⚔️ 1v1 Duel yakunlandi!\n\n" + summary,
+                    )
+            return view(
+                verdict + "\n\n" + summary,
+                [[b("⚔️ Yangi duel", "duel_menu"), b("🏠 Bosh menyu", "home")]],
+            )
+
+        if res["user_finished"]:
+            return view(
+                verdict + "\n\n✅ Siz barcha savollarni tugatdingiz! Raqibingiz natijasi kutilmoqda.",
+                [
+                    [b("🔄 Natijani yangilash", "duel_screen", did=did)],
+                    [b("🏠 Bosh menyu", "home")],
+                ],
+            )
+
+        return view(
+            verdict,
+            [
+                [b("➡️ Keyingi savol", "duel_screen", did=did)],
+                [b("🏠 Bosh menyu", "home")],
+            ],
+        )
+
     if name == "daily":
         done = feat.daily(db, uid)
         if done:
-            return view(f"🔥 Bugungi vazifani bajargansiz!\nSeriya: {feat.streak(db,uid)} kun", [[b("📊 Statistika", "stats")], [b("🏠 Bosh menyu", "home")]])
-        candidates=[]
-        for pref in data.prefs(db,uid):
-            if (pref['cat'],pref['lvl']) not in candidates: candidates.append((pref['cat'],pref['lvl']))
-        candidates.extend((cat,lvl) for cat in CATS for lvl in LEVELS if (cat,lvl) not in candidates)
-        status,r="short",0
-        for cat,lvl in candidates:
-            status,r=game.start(db,uid,cat,lvl,repeat=True)
-            if status in ("ok","conflict"): break
-        if status != "ok": return view("Kunlik aralash vazifa uchun faol quizni tugating yoki keyinroq urinib ko‘ring.", [[b("🏠 Bosh menyu", "home")]])
+            return view(
+                f"🔥 Bugungi vazifani bajargansiz!\nSeriya: {feat.streak(db,uid)} kun",
+                [[b("📊 Statistika", "stats")], [b("🏠 Bosh menyu", "home")]],
+            )
+        candidates = []
+        for pref in data.prefs(db, uid):
+            if (pref["cat"], pref["lvl"]) not in candidates:
+                candidates.append((pref["cat"], pref["lvl"]))
+        candidates.extend(
+            (cat, lvl) for cat in CATS for lvl in LEVELS if (cat, lvl) not in candidates
+        )
+        status, r = "short", 0
+        for cat, lvl in candidates:
+            allowed_lvls, _ = feat.unlocked_levels(db, uid, cat)
+            if lvl not in allowed_lvls:
+                continue
+            status, r = game.start(db, uid, cat, lvl, repeat=True)
+            if status in ("ok", "conflict"):
+                break
+        if status != "ok":
+            return view(
+                "Kunlik aralash vazifa uchun faol quizni tugating yoki keyinroq urinib ko‘ring.",
+                [[b("🏠 Bosh menyu", "home")]],
+            )
         feat.set_daily(db, uid, r)
         return display(db, uid, r)
     if name == "stats":
-        return view(feat.stats_text(db,uid), [[b("🏅 Medallar", "badges")], [b("🏠 Bosh menyu", "home")]])
+        return view(
+            feat.stats_text(db, uid),
+            [[b("🏅 Medallar", "badges")], [b("🏠 Bosh menyu", "home")]],
+        )
     if name == "badges":
-        return view("🏅 Sizning medallaringiz\n\n"+feat.badge_text(db,uid), [[b("📊 Statistika", "stats")], [b("🏠 Bosh menyu", "home")]])
+        return view(
+            "🏅 Sizning medallaringiz\n\n" + feat.badge_text(db, uid),
+            [[b("📊 Statistika", "stats")], [b("🏠 Bosh menyu", "home")]],
+        )
     if name == "learning_path":
-        return view(feat.path_text(db,uid), [[b("🎚 Yo‘nalish tanlash", "levels", cat="cybersecurity")], [b("🏠 Bosh menyu", "home")]])
+        return view(
+            feat.path_text(db, uid),
+            [[b("🎚 Yo‘nalish tanlash", "levels", cat="cybersecurity")], [b("🏠 Bosh menyu", "home")]],
+        )
     if name == "tournament":
-        return view(feat.tournament_text(db), [[b("➕ Turnirga qo‘shilish", "tournament_join")],[b("🔄 Yangilash", "tournament")], [b("🏠 Bosh menyu", "home")]])
+        return view(
+            feat.tournament_text(db),
+            [
+                [b("➕ Turnirga qo‘shilish", "tournament_join")],
+                [b("🔄 Yangilash", "tournament")],
+                [b("🏠 Bosh menyu", "home")],
+            ],
+        )
     if name == "tournament_join":
-        week=feat.join_tournament(db,uid)
-        return view("✅ Turnirga qo‘shildingiz: "+week+"\nEndi oddiy quizlarda olgan ballaringiz turnir hisobiga qo‘shiladi.",[[b("🏆 Turnir jadvali","tournament")],[b("🏠 Bosh menyu","home")]])
+        week = feat.join_tournament(db, uid)
+        return view(
+            "✅ Turnirga qo‘shildingiz: "
+            + week
+            + "\nEndi oddiy quizlarda olgan ballaringiz turnir hisobiga qo‘shiladi.",
+            [[b("🏆 Turnir jadvali", "tournament")], [b("🏠 Bosh menyu", "home")]],
+        )
     if name == "referral":
         me = await bot.get_me()
-        count = feat.referral_count(db,uid)
+        count = feat.referral_count(db, uid)
         link = f"https://t.me/{me.username}?start=ref_{uid}"
-        return view(f"👥 Do‘stlaringizni taklif qiling!\n\nShaxsiy havolangiz:\n{link}\n\nTaklif qilganlar: {count}\n3 ta do‘st taklif qilsangiz medal olasiz.", [[b("🏠 Bosh menyu", "home")]])
+        return view(
+            f"👥 Do‘stlaringizni taklif qiling!\n\nShaxsiy havolangiz:\n{link}\n\nTaklif qilganlar: {count}\n3 ta do‘st taklif qilsangiz medal olasiz.",
+            [[b("🏠 Bosh menyu", "home")]],
+        )
     if name == "tutor":
-        db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,1)",(uid,))
-        return view("🤖 AI ustoz\n\nSavolingizni yozing. IT, dasturlash va kiberxavfsizlik mavzularini xavfsiz ta’lim doirasida tushuntiraman. Chiqish uchun /cancel.", [[b("🏠 Bosh menyu", "home")]])
+        db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,1)", (uid,))
+        return view(
+            "🤖 AI ustoz\n\nSavolingizni yozing. IT, dasturlash va kiberxavfsizlik mavzularini xavfsiz ta’lim doirasida tushuntiraman. Chiqish uchun /cancel.",
+            [[b("🏠 Bosh menyu", "home")]],
+        )
     if name == "levels":
         cat = a["cat"]
         prefs = {x["cat"]: x["lvl"] for x in data.prefs(db, uid)}
+        allowed_lvls, passed_lvls = feat.unlocked_levels(db, uid, cat)
         desc = [
             "mavzuni endi boshlayapman.",
             "asoslarni bilaman, amalda sinab ko‘raman.",
@@ -161,13 +327,14 @@ async def route(db, uid, a, bot):
         ]
         text = (
             CATS[cat]
-            + "\n\n"
+            + "\n(Keyingi daraja uchun kamida 70% natija kerak)\n\n"
             + "\n".join(f"{title} — {d}" for title, d in zip(LEVELS.values(), desc))
         )
-        rows = [
-            [b(t + (" ✓" if prefs.get(cat) == l else ""), "start", cat=cat, lvl=l)]
-            for l, t in LEVELS.items()
-        ]
+        rows = []
+        for l, t in LEVELS.items():
+            mark = "✅ " if l in passed_lvls else ("🔓 " if l in allowed_lvls else "🔒 ")
+            mark += "✓ " if prefs.get(cat) == l else ""
+            rows.append([b(mark + t, "start", cat=cat, lvl=l)])
         return view(text, rows + [[b("🏠 Bosh menyu", "home")]])
     if name in ("start", "screen", "answer", "next"):
         sub = db.subscription(CHANNEL, JOIN, REQUIRE)
@@ -197,13 +364,16 @@ async def route(db, uid, a, bot):
                 )
     if name == "start":
         if not a.get("source") and not a.get("topic"):
-            completed=set()
-            for rr in db.rows("SELECT r,lvl FROM runs WHERE uid=? AND cat=? AND mode='normal' AND state='done'",(uid,a["cat"])):
-                score=db.rows("SELECT count(*) n,coalesce(sum(ok),0) good FROM answers WHERE r=?",(rr['r'],))[0]
-                if score['n'] and score['good']/score['n'] >= 0.70: completed.add(rr['lvl'])
-            required = {"beginner": set(), "junior": {"beginner"}, "senior": {"beginner", "junior"}}
-            if not required.get(a["lvl"], set()).issubset(completed):
-                raise ValueError("Keyingi daraja uchun oldingi bosqichda kamida 70% natija kerak.")
+            ok, msg = feat.can_enter_level(db, uid, a["cat"], a["lvl"])
+            if not ok:
+                return view(
+                    msg,
+                    [
+                        [b("🎓 O‘quv yo‘li", "learning_path")],
+                        [b("📚 Boshqa daraja", "levels", cat=a["cat"])],
+                        [b("🏠 Bosh menyu", "home")],
+                    ],
+                )
         status, r = game.start(db, uid, **{k: v for k, v in a.items() if k != "name"})
         if status == "ok":
             return display(db, uid, r)
@@ -226,13 +396,19 @@ async def route(db, uid, a, bot):
         game.answer(db, uid, a["r"], a["pos"], a["q"], a["i"], admins=ADMINS)
         run_now = db.rows("SELECT state FROM runs WHERE r=?", (a["r"],))
         if run_now and run_now[0]["state"] == "done":
-            feat.award_badges(db,uid)
-            inviter=feat.confirm_referral(db,uid)
+            feat.award_badges(db, uid)
+            inviter = feat.confirm_referral(db, uid)
             if inviter:
-                with __import__('contextlib').suppress(Exception):
-                    await bot.send_message(inviter,"🎉 Taklifingiz tasdiqlandi! Do‘stingiz birinchi quizini yakunladi. Referal mukofoti va progress hisoblandi.")
-                with __import__('contextlib').suppress(Exception):
-                    await bot.send_message(uid,"🎁 Birinchi quiz uchun referal bonusingiz faollashtirildi!")
+                with suppress(Exception):
+                    await bot.send_message(
+                        inviter,
+                        "🎉 Taklifingiz tasdiqlandi! Do‘stingiz birinchi quizini yakunladi. Referal mukofoti va progress hisoblandi.",
+                    )
+                with suppress(Exception):
+                    await bot.send_message(
+                        uid,
+                        "🎁 Birinchi quiz uchun referal bonusingiz faollashtirildi!",
+                    )
         res = display(db, uid, a["r"])
         run, q, ans = game.screen(db, uid, a["r"])
         if run["state"] == "done" and a["pos"] == run["n"]:

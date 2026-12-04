@@ -1,6 +1,7 @@
 import json
 import random
 from collections import Counter
+from datetime import timedelta
 from config import now, periods, CATS, LEVELS, TZ
 from database import dump
 
@@ -33,14 +34,19 @@ def start(db, uid, cat, lvl, *, repeat=False, replace=0, source=0, topic=None):
                 """SELECT b.id,b.v,v.body,
                 coalesce((SELECT last_seen FROM quiz_seen s WHERE s.uid=? AND s.q=b.id),
                   (SELECT MAX(i.shown) FROM items i JOIN runs r USING(r) WHERE r.uid=? AND i.q=b.id)) AS last,
-                CASE WHEN EXISTS(SELECT 1 FROM quiz_seen s WHERE s.uid=? AND s.q=b.id) THEN 1 ELSE 0 END seen
-                FROM bank b JOIN versions v USING(id,v) WHERE b.active=1 AND b.cat=? AND b.lvl=?
-                ORDER BY seen ASC,last IS NOT NULL,last,random() LIMIT 10""",
-                (uid,uid,uid,cat,lvl),
+                CASE WHEN EXISTS(SELECT 1 FROM quiz_seen s WHERE s.uid=? AND s.q=b.id)
+                     OR EXISTS(SELECT 1 FROM items i JOIN runs r USING(r) WHERE r.uid=? AND i.q=b.id)
+                THEN 1 ELSE 0 END seen
+                FROM bank b JOIN versions v USING(id,v)
+                WHERE b.active=1 AND b.cat=? AND b.lvl=?
+                ORDER BY seen ASC, last IS NOT NULL ASC, last ASC, random() LIMIT 10""",
+                (uid, uid, uid, uid, cat, lvl),
             ).fetchall()
             if len(rows) < 10:
                 return "short", 0
-            if rows[0]["last"] and not repeat:
+            # Faqat barcha savollar allaqachon ko'rilgan bo'lsa va repeat=False bo'lsa qayta so'raymiz
+            all_seen = all(r["seen"] == 1 for r in rows)
+            if all_seen and not repeat:
                 return "repeat", 0
         elif source:
             old = owned(c, uid, source)
@@ -117,7 +123,11 @@ def answer(db, uid, r, pos, qid, choice, moment=None, admins=()):
         ):
             raise ValueError("Noto‘g‘ri savol yoki variant")
         ok = int(q["options"][choice]["id"] == q["correct"])
-        c.execute("INSERT INTO quiz_seen(uid,q,last_seen,seen_count) VALUES(?,?,?,1) ON CONFLICT(uid,q) DO UPDATE SET last_seen=excluded.last_seen,seen_count=seen_count+1",(uid,qid,stamp))
+        c.execute(
+            "INSERT INTO quiz_seen(uid,q,last_seen,seen_count) VALUES(?,?,?,1) "
+            "ON CONFLICT(uid,q) DO UPDATE SET last_seen=excluded.last_seen,seen_count=seen_count+1",
+            (uid, qid, stamp),
+        )
         pts = 0
         if run["mode"] == "normal":
             fresh = c.execute(
@@ -146,8 +156,19 @@ def answer(db, uid, r, pos, qid, choice, moment=None, admins=()):
             ("done" if pos == run["n"] else "feedback", r),
         )
         if run["mode"] == "normal":
-            c.execute("INSERT INTO spaced_repetition(uid,q,due,interval) VALUES(?,?,?,1) ON CONFLICT(uid,q) DO UPDATE SET due=excluded.due,interval=1", (uid,qid,(moment.date() + __import__('datetime').timedelta(days=1)).isoformat())) if not ok else c.execute("DELETE FROM spaced_repetition WHERE uid=? AND q=?",(uid,qid))
-            c.execute("UPDATE tournament_entries SET points=points+? WHERE uid=? AND week=?",(pts,uid,week))
+            if not ok:
+                due_day = (moment.date() + timedelta(days=1)).isoformat()
+                c.execute(
+                    "INSERT INTO spaced_repetition(uid,q,due,interval) VALUES(?,?,?,1) "
+                    "ON CONFLICT(uid,q) DO UPDATE SET due=excluded.due,interval=1",
+                    (uid, qid, due_day),
+                )
+            else:
+                c.execute("DELETE FROM spaced_repetition WHERE uid=? AND q=?", (uid, qid))
+            c.execute(
+                "UPDATE tournament_entries SET points=points+? WHERE uid=? AND week=?",
+                (pts, uid, week),
+            )
         for admin in admins:
             s = c.execute("SELECT mode FROM settings WHERE uid=?", (admin,)).fetchone()
             if s and s[0] in ("all", "right" if ok else "wrong"):

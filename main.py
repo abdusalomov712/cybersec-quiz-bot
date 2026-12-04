@@ -20,7 +20,7 @@ from aiogram.exceptions import TelegramBadRequest
 from config import ADMINS, CATS, TOKEN, AI, SCHEDULE, now
 from database import Store
 from handlers import user, admin
-from services import admin_data, generator, features
+from services import admin_data, generator, features, duel as duel_svc
 from services.bank import seed_bank
 from keyboards import go, chunks, view, button as b
 
@@ -112,10 +112,19 @@ async def notify_new_user(bot, uid, name, username):
 
 
 def setup_logging():
-    logdir=os.path.join(os.path.dirname(__file__),"logs")
-    os.makedirs(logdir,exist_ok=True)
-    handler=RotatingFileHandler(os.path.join(logdir,"bot.log"),maxBytes=2_000_000,backupCount=4,encoding="utf-8")
-    logging.basicConfig(level=logging.INFO,handlers=[handler],format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    logdir = os.path.join(os.path.dirname(__file__), "logs")
+    os.makedirs(logdir, exist_ok=True)
+    handler = RotatingFileHandler(
+        os.path.join(logdir, "bot.log"),
+        maxBytes=2_000_000,
+        backupCount=4,
+        encoding="utf-8",
+    )
+    logging.basicConfig(
+        level=logging.INFO,
+        handlers=[handler],
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    )
 
 
 def dispatcher(db):
@@ -123,14 +132,20 @@ def dispatcher(db):
 
     @dp.errors()
     async def global_error(event, exception):
-        logging.exception("Unhandled Telegram update error",exc_info=exception)
-        upd=event.update
-        msg=getattr(upd,"message",None)
-        if msg and msg.chat.type=="private":
-            with suppress(Exception): await msg.answer("Kutilmagan texnik xatolik yuz berdi. Xatolik qayd etildi, birozdan so‘ng qayta urinib ko‘ring.")
-        cq=getattr(upd,"callback_query",None)
+        logging.exception("Unhandled Telegram update error", exc_info=exception)
+        upd = event.update
+        msg = getattr(upd, "message", None)
+        if msg and msg.chat.type == "private":
+            with suppress(Exception):
+                await msg.answer(
+                    "Kutilmagan texnik xatolik yuz berdi. Xatolik qayd etildi, birozdan so‘ng qayta urinib ko‘ring."
+                )
+        cq = getattr(upd, "callback_query", None)
         if cq:
-            with suppress(Exception): await cq.answer("Xatolik yuz berdi. Qayta urinib ko‘ring.",show_alert=True)
+            with suppress(Exception):
+                await cq.answer(
+                    "Xatolik yuz berdi. Qayta urinib ko‘ring.", show_alert=True
+                )
         return True
 
     @dp.message(F.chat.type == "private")
@@ -145,22 +160,43 @@ def dispatcher(db):
         try:
             if cmd == "/admin":
                 v = await admin.route(db, uid, go("admin"), bot)
-            elif cmd == "/start" and len(parts)>1 and parts[1].startswith("ref_"):
+            elif cmd == "/start" and len(parts) > 1 and parts[1].startswith("ref_"):
                 if first:
-                    try: features.record_referral(db, int(parts[1][4:]), uid)
-                    except ValueError: pass
+                    with suppress(ValueError):
+                        features.record_referral(db, int(parts[1][4:]), uid)
                 v = user.home(db, uid, user.greeting(name, who.username))
+            elif cmd == "/start" and len(parts) > 1 and parts[1].startswith("duel_"):
+                duel_id = parts[1][5:].strip()
+                ok, info_msg, d_info = duel_svc.join_duel(db, duel_id, uid)
+                if not ok or not d_info:
+                    v = view(info_msg, [[b("⚔️ 1v1 Duel", "duel_menu"), b("🏠 Bosh menyu", "home")]])
+                else:
+                    v = view(
+                        "⚔️ 1v1 Duelga kirdingiz! Bir xil savollarni vaqtga qarshi ishlang.",
+                        [
+                            [b("▶️ Duelni boshlash", "duel_screen", did=d_info["id"])],
+                            [b("🏠 Bosh menyu", "home")],
+                        ],
+                    )
             elif cmd == "/cancel":
-                db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,0)",(uid,))
+                db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,0)", (uid,))
                 db.form(uid, {})
                 v = admin.menu() if uid in ADMINS else user.home(db, uid)
-            elif cmd != "/start" and db.rows("SELECT active FROM tutor_state WHERE uid=? AND active=1",(uid,)):
-                db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,0)",(uid,))
-                if not features.tutor_allowed(db,uid):
-                    v=view("⏳ AI ustoz so‘rovlari limiti: 60 soniyada 8 ta. Biroz kutib qayta urinib ko‘ring.",[[b("🏠 Bosh menyu","home")]])
+            elif cmd != "/start" and db.rows(
+                "SELECT active FROM tutor_state WHERE uid=? AND active=1", (uid,)
+            ):
+                db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,0)", (uid,))
+                if not features.tutor_allowed(db, uid):
+                    v = view(
+                        "⏳ AI ustoz so‘rovlari limiti: 60 soniyada 8 ta. Biroz kutib qayta urinib ko‘ring.",
+                        [[b("🏠 Bosh menyu", "home")]],
+                    )
                 else:
                     answer = await asyncio.to_thread(features.tutor_answer, txt)
-                    v = view("🤖 AI ustoz\n\n"+answer, [[b("❓ Yana savol berish", "tutor")],[b("🏠 Bosh menyu", "home")]])
+                    v = view(
+                        "🤖 AI ustoz\n\n" + answer,
+                        [[b("❓ Yana savol berish", "tutor")], [b("🏠 Bosh menyu", "home")]],
+                    )
             elif cmd != "/start" and uid in ADMINS and db.form(uid):
                 admin.guard(uid, True)
                 records = None
@@ -202,12 +238,13 @@ def dispatcher(db):
         try:
             await c.answer()
         except Exception as e:
-            logging.info("Callback answer expired/invalid: %s",e)
-        db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,0)",(uid,))
+            logging.info("Callback answer expired/invalid: %s", e)
+        db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,0)", (uid,))
         db.identify(uid, c.from_user.full_name, c.from_user.username or "")
         try:
             a = db.resolve(uid, c.data)
-            if a["name"] == "tutor": db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,1)",(uid,))
+            if a["name"] == "tutor":
+                db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,1)", (uid,))
             if a["name"].startswith("ad"):
                 v = await admin.route(db, uid, a, bot)
             else:
@@ -216,8 +253,11 @@ def dispatcher(db):
         except ValueError as e:
             v = view(str(e), [[b("⬅️ Orqaga", "admin" if uid in ADMINS else "home")]])
         except Exception:
-            logging.exception("Callback route failed uid=%s",uid)
-            v=view("Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko‘ring.",[[b("🏠 Bosh menyu","home")]])
+            logging.exception("Callback route failed uid=%s", uid)
+            v = view(
+                "Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko‘ring.",
+                [[b("🏠 Bosh menyu", "home")]],
+            )
         await render(bot, db, uid, v, c.message.message_id)
 
     return dp
@@ -303,3 +343,5 @@ if __name__ == "__main__":
         else:
             start_keep_alive()
             asyncio.run(polling(db))
+
+
