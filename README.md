@@ -1,6 +1,6 @@
 # Cybersecurit Quiz
 
-O‘zbek tilidagi Telegram quiz boti. To‘rtta yo‘nalish, uchta daraja va 120 ta tahrirlanadigan savol bor. Dastur Python 3.11+, aiogram 3 va SQLite bilan ishlaydi. ZIP ichidagi baza boshlang‘ich savollar bilan tayyorlangan.
+O‘zbek tilidagi Telegram quiz boti. To‘rtta yo‘nalish, uchta daraja va 120 ta tahrirlanadigan savol (500+ bank kengaytmasi keyingi kontent bosqichida) bor. Dastur Python 3.11+, aiogram 3 va SQLite bilan ishlaydi. ZIP ichidagi baza boshlang‘ich savollar bilan tayyorlangan.
 
 ## Windows CMD orqali ishga tushirish
 
@@ -45,13 +45,13 @@ Birinchi ishga tushishda baza avtomatik tayyorlanadi. Bitta token uchun bitta po
 
 Ushbu versiyada mavjud savollar banki, quiz urinishlari va natijalarini o‘chirmaydigan SQLite kengaytmalari qo‘shildi. `Store()` ishga tushganda yangi jadvallar avtomatik yaratiladi.
 
-- **Kunlik vazifa va Streak:** har kuni cybersecurity Beginner yo‘nalishida 10 savolli quiz. Kun faqat quiz tugatilgandan keyin seriyaga qo‘shiladi.
+- **Kunlik vazifa va Streak:** har kuni foydalanuvchining so‘nggi tanlovi va ochilgan darajasiga mos, yo‘nalishlar bo‘ylab aralash 10 savolli quiz. Kun faqat quiz tugatilgandan keyin seriyaga qo‘shiladi.
 - **Medallar:** birinchi quiz, 10 quiz, 100 javob, 80% aniqlik, 7 kunlik seriya va 3 ta taklif uchun yutuqlar.
 - **Kengaytirilgan statistika:** javoblar aniqligi, ball, tugallangan quizlar va ko‘p xato qilinayotgan mavzular.
-- **O‘quv yo‘li:** Beginner → Junior → Senior. Keyingi daraja oldingi daraja tugagach ochiladi.
+- **O‘quv yo‘li:** Beginner → Junior → Senior. Keyingi daraja faqat oldingi darajadagi quizlardan kamida bittasi 70% yoki undan yuqori natija bilan yakunlangach ochiladi.
 - **AI ustoz:** foydalanuvchi savollariga mahalliy Ollama modeli orqali o‘zbekcha tushuntirish. Faqat ta’limiy va himoyaviy mavzular bo‘yicha.
 - **Haftalik turnir:** haftalik ballar asosida Top-10 jadvali; mavjud reyting ballaridan foydalanadi.
-- **Referal:** `/start ref_<Telegram_ID>` havolasi orqali takliflarni hisoblash; 3 ta haqiqiy yangi ishtirokchidan keyin medal.
+- **Referal:** `/start ref_<Telegram_ID>` havolasi orqali takliflarni hisoblash; taklif etilgan foydalanuvchi kamida bitta 10 savolli oddiy quizni tugatgandan keyingina tasdiqlanadi; pending takliflar mukofot hisobiga kirmaydi.
 - **Admin Dashboard:** jami o‘quvchilar, bugungi faollik, quizlar, referallar, medallar va savollar banki ko‘rsatkichlari.
 
 AI ustoz uchun `.env` dagi `OLLAMA_BASE_URL` va `OLLAMA_MODEL` sozlamalari to‘g‘ri bo‘lishi, Ollama serveri ishlashi kerak. Referal link har bir foydalanuvchiga bot username orqali avtomatik tuziladi. Kunlik vazifa, turnir va referal uchun alohida tashqi servis talab qilinmaydi.
@@ -135,3 +135,14 @@ Texnik manbalar: [aiogram Dispatcher](https://docs.aiogram.dev/en/latest/dispatc
 Botni kanalda administrator qiling. Shaxsiy chatda **/admin → 📢 Majburiy obuna → ➕ Kanal qo‘shish** orqali ommaviy kanalning @username manzilini yoki yopiq kanalning -100 bilan boshlanuvchi ID raqamini yuboring. Yopiq kanal uchun zarur bo‘lsa botga taklif havolasi yaratish ruxsatini bering. Kanal nomini tekshirib **✅ Yoqish** tugmasini bosing. Shu oynadan kanalni almashtirish yoki tekshiruvni o‘chirish mumkin. Tanlov SQLite bazasida saqlanadi va darhol kuchga kiradi. Post chiqarish kanali alohida CHANNEL_ID sozlamasidan foydalanadi.
 
 **Avvalgi versiyadan yangilash**: botni Ctrl+C bilan to‘xtating. ZIP’ni boshqa papkaga oching. Eski .env va ishlatilgan bazani (odatda data/quiz.db) yangi papkaga nusxalang. Yangi nusxani ishga tushirganda qo‘shimcha jadval avtomatik yaratiladi. Eski papkani zaxira sifatida saqlang.
+
+
+## Xavfsizlik va migratsiya (audit yangilanishi)
+
+- SQLite WAL, `busy_timeout`, read-only SELECT ulanishlari, tugma tokenlarining 7 kunlik TTL va eski tokenlarni opportunistik tozalash yoqilgan. Eski SQLite bazasi ishga tushganda ustun/jadvallar idempotent migratsiya qilinadi.
+- AI ustoz har 60 soniyada 8 so‘rov bilan cheklanadi; o‘quvchi matni alohida ishonchsiz ma'lumot sifatida chegaralanadi, boshqaruv belgilaridan tozalanadi va 1000 belgigacha qisqartiriladi. `qwen3` chaqiruvida `think:false`. Har qanday menyu callback’i tutor rejimini o‘chiradi; AI ustoz tugmasi qayta yoqadi.
+- Referral yozuvi dastlab `pending`; kamida 10 ta javobli oddiy quiz tugagach `confirmed` bo‘ladi. Faqat tasdiqlangan takliflar medal hisobiga kiradi.
+- Turnir jadvali `tournament_entries`dan olinadi; haftalik reyting bilan aralashtirilmaydi.
+- `spaced_repetition`, `duels`, `certificates`, `user_prefs`, `daily_reminders`, `streak_freezes`, `bonus_points` va `tutor_limits` jadvallari qo‘shimcha funksiyalar uchun migratsiyada yaratiladi. `services/advanced.py` da freeze, due review, locale preference, duel state va CSV export servis poydevorlari mavjud; to‘liq Telegram UX/scheduler integratsiyasi hali alohida sozlanishi kerak.
+
+> Eslatma: til tanlash (UZ-Lotin/UZ-Kirill/RU), duelning to‘liq taklif/javob oqimi, PDF/PNG sertifikat renderi, Telegram quiz-poll scheduler, Blitz/timer UI, interaktiv ssenariylar, admin CSV/XLSX eksport va re-engagement jo‘natish ushbu arxivda to‘liq yakunlangan deb hisoblanmaydi. Jadvallar va ayrim servis poydevorlari qo‘shilgan, ammo real botda ishga tushirishdan oldin keyingi iteratsiyada UI, scheduler va integratsiya testlari talab qilinadi.

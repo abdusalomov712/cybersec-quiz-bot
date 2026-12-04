@@ -5,7 +5,7 @@ from uuid import uuid4
 from config import ADMINS, CATS, LEVELS, CHANNEL, REQUIRE, JOIN, AI, ROOT, now
 from keyboards import go, button as b, view, back, page_rows, View
 from handlers import editor, user
-from services import reports as rep, admin_data as data, generator as ai, features as feat
+from services import reports as rep, admin_data as data, generator as ai, features as feat, advanced
 
 MENU = go("admin")
 NOTIFY = {
@@ -329,8 +329,12 @@ async def route(db, uid, a, bot, private=True):
         )
     if name == "ad_stats":
         t, problems = rep.stats(db)
+        difficulty=db.rows("SELECT b.id,b.title,count(a.a) total,coalesce(sum(a.ok),0) good FROM bank b LEFT JOIN answers a ON a.q=b.id GROUP BY b.id HAVING total>0 ORDER BY 1.0*good/total,b.id")
+        hardest=difficulty[:5]; easiest=list(reversed(difficulty[-5:]))
+        summary="\n\nEng qiyin (to‘g‘ri javob %):\n"+("\n".join(f"• {x['title'][:55]} — {100*x['good']/x['total']:.1f}%" for x in hardest) if hardest else "Ma’lumot yo‘q")
+        summary+="\n\nEng oson (to‘g‘ri javob %):\n"+("\n".join(f"• {x['title'][:55]} — {100*x['good']/x['total']:.1f}%" for x in easiest) if easiest else "Ma’lumot yo‘q")
         return view(
-            t + "\nEng ko‘p xato qilingan savollar (xato / jami)",
+            t + summary + "\n\nEng ko‘p xato qilingan savollar (xato / jami)",
             [
                 [
                     b(
@@ -342,8 +346,16 @@ async def route(db, uid, a, bot, private=True):
                 ]
                 for x in problems
             ]
+            + [[b("📤 Savollar statistikasi CSV", "ad_export")]]
             + [back(MENU)],
         )
+    if name == "ad_export":
+        path=ROOT/"data"/"question_report.csv"
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_text(advanced.admin_question_csv(db),encoding="utf-8-sig")
+        v=view("📤 Savollar statistikasi CSV tayyor.", [back(go("ad_stats"))])
+        v.file=str(path)
+        return v
     if name in ("ad_import", "ad_sample"):
         v = form(db, uid, "import", "JSON faylini yuboring.")
         v.rows.insert(0, [b("📎 JSON namunasi", "ad_sample")])
@@ -409,11 +421,16 @@ async def route(db, uid, a, bot, private=True):
         ]
         if AI:
             buttons.append([b("➕ Yangi savollar yaratish", "ad_gen")])
+            if any(x['status']=='draft' for x in rows):
+                buttons.append([b("✅ Barcha qoralamalarni tasdiqlash", "ad_bulk", cmd="approve", day=day), b("❌ Barchasini rad etish", "ad_bulk", cmd="reject", day=day)])
         return view(
             f"🤖 AI savollar · {day}\nOllama savol qoralamalarini tayyorlaydi. Siz tasdiqlagan savollar quizga qo‘shiladi. API kaliti talab qilinmaydi.\n"
             + ("Generator yoqilgan" if AI else "Generator o‘chiq · AI_ENABLED=false"),
             buttons + [[("🔄 Yangilash", a)], back(MENU)],
         )
+    if name == "ad_bulk":
+        changed=ai.bulk_decision(db,a["day"],a["cmd"])
+        return view(f"Ommaviy amal bajarildi: {len(changed)} ta qoralama.",[back(go("ad_ai"))])
     if name == "ad_gen":
         if not AI:
             raise ValueError("AI_ENABLED=false")

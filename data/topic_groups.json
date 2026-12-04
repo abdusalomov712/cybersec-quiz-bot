@@ -1,0 +1,50 @@
+{
+  "cybersecurity": [
+    "Hisob va autentifikatsiya",
+    "Fishing va ijtimoiy muhandislik",
+    "Maxfiylik va shaxsiy ma’lumotlar",
+    "Ruxsat va kirishni boshqarish",
+    "Qurilma va seans xavfsizligi",
+    "Zaxiralash va tiklash",
+    "Xavfsiz dastur va yangilanish",
+    "Ma’lumot almashish va saqlash",
+    "Audit va hodisaga javob",
+    "Jurnal va kuzatuv"
+  ],
+  "kali_linux": [
+    "Terminal va buyruqlar",
+    "Fayl va kataloglar",
+    "Fayl nomi va mazmuni",
+    "Ruxsatlar va foydalanuvchilar",
+    "Hisob va guruhlar",
+    "Jarayon va signallar",
+    "Disk va fayl tizimi",
+    "Tarmoq va DNS",
+    "Paket va xizmatlar",
+    "Jurnal va texnik xizmat"
+  ],
+  "frontend": [
+    "HTML va semantika",
+    "CSS va joylashuv",
+    "Moslashuvchan dizayn",
+    "JavaScript asoslari",
+    "DOM va hodisalar",
+    "Forma va validatsiya",
+    "Interfeys va tugmalar",
+    "Rasm va media",
+    "Animatsiya va samaradorlik",
+    "Xatolar va holat"
+  ],
+  "backend": [
+    "API va HTTP",
+    "Autentifikatsiya va ruxsat",
+    "Ma’lumotlar bazasi",
+    "Tranzaksiya va yaxlitlik",
+    "Validatsiya va parametrlar",
+    "JSON va kontent",
+    "Keshlash va samaradorlik",
+    "Bog‘lanish va vaqt",
+    "API dizayni va sahifalash",
+    "Navbat va monitoring"
+  ]
+}

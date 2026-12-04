@@ -149,3 +149,21 @@ def decision(db, key, action, q=None, expected=None):
                 "UPDATE jobs SET status=? WHERE day=? AND cat=? AND lvl=?",
                 ("approved" if action == "approve" else "rejected", *key),
             )
+
+
+def bulk_decision(db, day, action="approve", categories=None, levels=None):
+    """Atomically approve/reject all eligible drafts selected by category/level."""
+    cats=set(categories or CATS); lvls=set(levels or LEVELS)
+    changed=[]
+    with db.tx() as c:
+        rows=c.execute("SELECT * FROM jobs WHERE day=? AND status='draft' ORDER BY cat,lvl",(day,)).fetchall()
+        for row in rows:
+            if row['cat'] not in cats or row['lvl'] not in lvls: continue
+            if action == "approve":
+                q=json.loads(row['body']); validate(q); db.put(c,q)
+                status='approved'
+            elif action == "reject": status='rejected'
+            else: raise ValueError("Bulk action approve yoki reject bo‘lishi kerak")
+            c.execute("UPDATE jobs SET status=? WHERE day=? AND cat=? AND lvl=? AND status='draft'",(status,day,row['cat'],row['lvl']))
+            changed.append((row['cat'],row['lvl']))
+    return changed

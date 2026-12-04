@@ -30,10 +30,13 @@ def start(db, uid, cat, lvl, *, repeat=False, replace=0, source=0, topic=None):
             if cat not in CATS or lvl not in LEVELS:
                 raise ValueError("To‘plam topilmadi")
             rows = c.execute(
-                """SELECT b.id,b.v,v.body,(SELECT MAX(i.shown) FROM items i JOIN runs r USING(r)
-            WHERE r.uid=? AND i.q=b.id) AS last FROM bank b JOIN versions v USING(id,v)
-            WHERE b.active=1 AND b.cat=? AND b.lvl=? ORDER BY last IS NOT NULL,last,random() LIMIT 10""",
-                (uid, cat, lvl),
+                """SELECT b.id,b.v,v.body,
+                coalesce((SELECT last_seen FROM quiz_seen s WHERE s.uid=? AND s.q=b.id),
+                  (SELECT MAX(i.shown) FROM items i JOIN runs r USING(r) WHERE r.uid=? AND i.q=b.id)) AS last,
+                CASE WHEN EXISTS(SELECT 1 FROM quiz_seen s WHERE s.uid=? AND s.q=b.id) THEN 1 ELSE 0 END seen
+                FROM bank b JOIN versions v USING(id,v) WHERE b.active=1 AND b.cat=? AND b.lvl=?
+                ORDER BY seen ASC,last IS NOT NULL,last,random() LIMIT 10""",
+                (uid,uid,uid,cat,lvl),
             ).fetchall()
             if len(rows) < 10:
                 return "short", 0
@@ -79,11 +82,12 @@ def start(db, uid, cat, lvl, *, repeat=False, replace=0, source=0, topic=None):
                 "INSERT INTO items VALUES(?,?,?,?,?,?)",
                 (r, i, row["id"], row["v"], dump(q), stamp if i == 1 else None),
             )
+
         return "ok", r
 
 
 def screen(db, uid, r):
-    with db.tx() as c:
+    with db.read() as c:
         run = dict(owned(c, uid, r))
         if run["state"] == "closed":
             raise ValueError("Bu quiz yopilgan")
@@ -113,6 +117,7 @@ def answer(db, uid, r, pos, qid, choice, moment=None, admins=()):
         ):
             raise ValueError("Noto‘g‘ri savol yoki variant")
         ok = int(q["options"][choice]["id"] == q["correct"])
+        c.execute("INSERT INTO quiz_seen(uid,q,last_seen,seen_count) VALUES(?,?,?,1) ON CONFLICT(uid,q) DO UPDATE SET last_seen=excluded.last_seen,seen_count=seen_count+1",(uid,qid,stamp))
         pts = 0
         if run["mode"] == "normal":
             fresh = c.execute(
@@ -140,6 +145,9 @@ def answer(db, uid, r, pos, qid, choice, moment=None, admins=()):
             "UPDATE runs SET state=? WHERE r=?",
             ("done" if pos == run["n"] else "feedback", r),
         )
+        if run["mode"] == "normal":
+            c.execute("INSERT INTO spaced_repetition(uid,q,due,interval) VALUES(?,?,?,1) ON CONFLICT(uid,q) DO UPDATE SET due=excluded.due,interval=1", (uid,qid,(moment.date() + __import__('datetime').timedelta(days=1)).isoformat())) if not ok else c.execute("DELETE FROM spaced_repetition WHERE uid=? AND q=?",(uid,qid))
+            c.execute("UPDATE tournament_entries SET points=points+? WHERE uid=? AND week=?",(pts,uid,week))
         for admin in admins:
             s = c.execute("SELECT mode FROM settings WHERE uid=?", (admin,)).fetchone()
             if s and s[0] in ("all", "right" if ok else "wrong"):
@@ -171,7 +179,7 @@ def review(q, a):
 
 
 def result(db, uid, r, page):
-    with db.tx() as c:
+    with db.read() as c:
         run = owned(c, uid, r)
         if run["state"] != "done" or page not in range((run["n"] + 4) // 5):
             raise ValueError("Natija sahifasi topilmadi")

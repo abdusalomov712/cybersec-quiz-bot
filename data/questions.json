@@ -3,7 +3,7 @@
     "id": "CY-001",
     "category": "cybersecurity",
     "level": "beginner",
-    "topic": "Parol",
+    "topic": "Hisob va autentifikatsiya",
     "text": "Qaysi parolni boshqa saytda ham ishlatish mumkin?",
     "options": [
       {
@@ -26,7 +26,7 @@
     "id": "CY-002",
     "category": "cybersecurity",
     "level": "beginner",
-    "topic": "Ikkinchi omil",
+    "topic": "Hisob va autentifikatsiya",
     "text": "Paroldan tashqari qaysi vosita kirishni tasdiqlashi mumkin?",
     "options": [
       {
@@ -49,7 +49,7 @@
     "id": "CY-003",
     "category": "cybersecurity",
     "level": "beginner",
-    "topic": "Fishing",
+    "topic": "Fishing va ijtimoiy muhandislik",
     "text": "Kutilmagan xabarda parol so‘ralsa nima qilasiz?",
     "options": [
       {
@@ -72,7 +72,7 @@
     "id": "CY-004",
     "category": "cybersecurity",
     "level": "beginner",
-    "topic": "Maxfiylik",
+    "topic": "Maxfiylik va shaxsiy ma’lumotlar",
     "text": "Suratni faqat do‘stlar ko‘rishi uchun nimani sozlaysiz?",
     "options": [
       {
@@ -95,7 +95,7 @@
     "id": "CY-005",
     "category": "cybersecurity",
     "level": "beginner",
-    "topic": "Zaxira",
+    "topic": "Zaxiralash va tiklash",
     "text": "Fayl yo‘qolganda uni nima qaytarishga yordam beradi?",
     "options": [
       {
@@ -118,7 +118,7 @@
     "id": "CY-006",
     "category": "cybersecurity",
     "level": "beginner",
-    "topic": "Yangilanish",
+    "topic": "Xavfsiz dastur va yangilanish",
     "text": "Ilovaning xavfsizlik tuzatishlari odatda qanday keladi?",
     "options": [
       {
@@ -141,7 +141,7 @@
     "id": "CY-007",
     "category": "cybersecurity",
     "level": "beginner",
-    "topic": "Ekran qulfi",
+    "topic": "Qurilma va seans xavfsizligi",
     "text": "Kompyuter yonidan ketganda nimani yoqasiz?",
     "options": [
       {
@@ -164,7 +164,7 @@
     "id": "CY-008",
     "category": "cybersecurity",
     "level": "beginner",
-    "topic": "Ruxsat",
+    "topic": "Ruxsat va kirishni boshqarish",
     "text": "Ovoz yozish ilovasi qaysi ruxsatga muhtoj?",
     "options": [
       {
@@ -187,7 +187,7 @@
     "id": "CY-009",
     "category": "cybersecurity",
     "level": "beginner",
-    "topic": "Tiklash kodi",
+    "topic": "Jurnal va kuzatuv",
     "text": "Zaxira kirish kodini qayerda saqlagan ma’qul?",
     "options": [
       {
@@ -210,7 +210,7 @@
     "id": "CY-010",
     "category": "cybersecurity",
     "level": "beginner",
-    "topic": "Shaxsiy ma’lumot",
+    "topic": "Maxfiylik va shaxsiy ma’lumotlar",
     "text": "Qaysi ma’lumotni ochiq profilga joylash xavfli?",
     "options": [
       {
@@ -233,7 +233,7 @@
     "id": "CY-011",
     "category": "cybersecurity",
     "level": "junior",
-    "topic": "Seanslar",
+    "topic": "Qurilma va seans xavfsizligi",
     "text": "Profilingizda begona faol seansni ko‘rdingiz. Uni darhol qanday uzasiz?",
     "options": [
       {
@@ -260,7 +260,7 @@
     "id": "CY-012",
     "category": "cybersecurity",
     "level": "junior",
-    "topic": "Domen",
+    "topic": "Fishing va ijtimoiy muhandislik",
     "text": "Xatda bank logosi bor, lekin havola manzili tanish emas. Qaysi tekshiruv ishonchli?",
     "options": [
       {
@@ -287,7 +287,7 @@
     "id": "CY-013",
     "category": "cybersecurity",
     "level": "junior",
-    "topic": "Ulashish",
+    "topic": "Ma’lumot almashish va saqlash",
     "text": "Hisobotni faqat bir hamkasb o‘qishi kerak. Qaysi ruxsat mos?",
     "options": [
       {
@@ -314,7 +314,7 @@
     "id": "CY-014",
     "category": "cybersecurity",
     "level": "junior",
-    "topic": "Nusxani sinash",
+    "topic": "Jurnal va kuzatuv",
     "text": "Kecha zaxira yaratildi. Bitta hujjat qayta ochilishini qanday tekshirasiz?",
     "options": [
       {
@@ -341,7 +341,7 @@
     "id": "CY-015",
     "category": "cybersecurity",
     "level": "junior",
-    "topic": "Kirish so‘rovi",
+    "topic": "Ruxsat va kirishni boshqarish",
     "text": "Telefoningizga siz boshlamagan kirish tasdig‘i keldi. Qaysi amal mos?",
     "options": [
       {
@@ -368,7 +368,7 @@
     "id": "CY-016",
     "category": "cybersecurity",
     "level": "junior",
-    "topic": "Metadata",
+    "topic": "Maxfiylik va shaxsiy ma’lumotlar",
     "text": "Sayohat suratidan joylashuv oshkor bo‘lmasin. Yuborishdan oldin nimani tekshirasiz?",
     "options": [
       {
@@ -395,7 +395,7 @@
     "id": "CY-017",
     "category": "cybersecurity",
     "level": "junior",
-    "topic": "Umumiy kompyuter",
+    "topic": "Qurilma va seans xavfsizligi",
     "text": "Kutubxona kompyuterida pochtani ishlatdingiz. Qaysi amal hisobdan chiqaradi?",
     "options": [
       {
@@ -422,7 +422,7 @@
     "id": "CY-018",
     "category": "cybersecurity",
     "level": "junior",
-    "topic": "Ilova manbasi",
+    "topic": "Xavfsiz dastur va yangilanish",
     "text": "Messendjer yangilanishini fayl qilib yuborishdi. Qayerdan yangilaysiz?",
     "options": [
       {
@@ -449,7 +449,7 @@
     "id": "CY-019",
     "category": "cybersecurity",
     "level": "junior",
-    "topic": "Jurnal maxfiyligi",
+    "topic": "Jurnal va kuzatuv",
     "text": "Yordam guruhiga log yuborasiz. Unda kirish tokeni ko‘rindi. Nimani yuborasiz?",
     "options": [
       {
@@ -476,7 +476,7 @@
     "id": "CY-020",
     "category": "cybersecurity",
     "level": "junior",
-    "topic": "O‘chirish muddati",
+    "topic": "Ma’lumot almashish va saqlash",
     "text": "Tadbir tugadi, aloqa ro‘yxatiga ehtiyoj qolmadi va saqlash talabi yo‘q. Nima qilasiz?",
     "options": [
       {
@@ -503,7 +503,7 @@
     "id": "CY-021",
     "category": "cybersecurity",
     "level": "senior",
-    "topic": "Zaxira izolyatsiyasi",
+    "topic": "Zaxiralash va tiklash",
     "text": "Ishchi hisob tarmoq diskidagi nusxalarni ham o‘chira oladi. Shu hisob buzilganda bir tiklash nuqtasi saqlanishi kerak. Qaysi yechim mos?",
     "options": [
       {
@@ -530,7 +530,7 @@
     "id": "CY-022",
     "category": "cybersecurity",
     "level": "senior",
-    "topic": "Dalillar",
+    "topic": "Audit va hodisaga javob",
     "text": "Hodisa vaqti bahsli. Jurnal nusxasini keyin tekshirish kerak. Tahlilni qanday boshlaysiz?",
     "options": [
       {
@@ -557,7 +557,7 @@
     "id": "CY-023",
     "category": "cybersecurity",
     "level": "senior",
-    "topic": "Vakolat muddati",
+    "topic": "Ruxsat va kirishni boshqarish",
     "text": "Maslahatchiga ikki kunlik tahrir kerak. Avtomatik tugash mavjud. Qaysi ruxsatni tanlaysiz?",
     "options": [
       {
@@ -584,7 +584,7 @@
     "id": "CY-024",
     "category": "cybersecurity",
     "level": "senior",
-    "topic": "Hisobni tiklash",
+    "topic": "Hisob va autentifikatsiya",
     "text": "Jamoa yagona administrator telefonini yo‘qotsa ham kirishni tiklamoqchi. SMS ishlamaydi. Oldindan nima tayyorlanadi?",
     "options": [
       {
@@ -611,7 +611,7 @@
     "id": "CY-025",
     "category": "cybersecurity",
     "level": "senior",
-    "topic": "Javob tartibi",
+    "topic": "Audit va hodisaga javob",
     "text": "Bir ish stansiyasida fayllar kutilmaganda shifrlanmoqda. Tarmoq orqali tarqalishni darhol cheklash ustuvor. Dastlab nima qilasiz?",
     "options": [
       {
@@ -638,7 +638,7 @@
     "id": "CY-026",
     "category": "cybersecurity",
     "level": "senior",
-    "topic": "Audit",
+    "topic": "Audit va hodisaga javob",
     "text": "Umumiy admin hisobi bilan kim ruxsat o‘zgartirgani noma’lum. Har amalni ijrochiga bog‘lash uchun nima kerak?",
     "options": [
       {
@@ -665,7 +665,7 @@
     "id": "CY-027",
     "category": "cybersecurity",
     "level": "senior",
-    "topic": "Ma’lumotni kamaytirish",
+    "topic": "Ma’lumot almashish va saqlash",
     "text": "So‘rovnomada faqat tumanlar kesimidagi son kerak. Qayta aloqa rejalashtirilmagan. Qaysi maydon yetarli?",
     "options": [
       {
@@ -692,7 +692,7 @@
     "id": "CY-028",
     "category": "cybersecurity",
     "level": "senior",
-    "topic": "Xizmat siri",
+    "topic": "Xavfsiz dastur va yangilanish",
     "text": "O‘qish tokeni ommaga chiqdi. Eski nusxalar saqlangan bo‘lishi mumkin. Qaysi amal foydalanishni to‘xtatadi?",
     "options": [
       {
@@ -719,7 +719,7 @@
     "id": "CY-029",
     "category": "cybersecurity",
     "level": "senior",
-    "topic": "Tiklash nuqtasi",
+    "topic": "Zaxiralash va tiklash",
     "text": "Tizim 14:00 da buzilgan; 13:55 nusxa tekshirilgan, 14:05 nusxa buzilgan. Eng kam yo‘qotish bilan qayerdan tiklaysiz?",
     "options": [
       {
@@ -746,7 +746,7 @@
     "id": "CY-030",
     "category": "cybersecurity",
     "level": "senior",
-    "topic": "Tasdiqlash kanali",
+    "topic": "Fishing va ijtimoiy muhandislik",
     "text": "Rahbar nomidan yangi hisobga to‘lov so‘raldi. Xat qutisi buzilgan bo‘lishi mumkin. Qaysi tasdiq mustaqil?",
     "options": [
       {
@@ -773,7 +773,7 @@
     "id": "KA-001",
     "category": "kali_linux",
     "level": "beginner",
-    "topic": "Terminal",
+    "topic": "Terminal va buyruqlar",
     "text": "Qaysi buyruq hozirgi papka manzilini ko‘rsatadi?",
     "options": [
       {
@@ -796,7 +796,7 @@
     "id": "KA-002",
     "category": "kali_linux",
     "level": "beginner",
-    "topic": "Papka",
+    "topic": "Fayl va kataloglar",
     "text": "Papka ichidagi nomlarni qaysi buyruq chiqaradi?",
     "options": [
       {
@@ -819,7 +819,7 @@
     "id": "KA-003",
     "category": "kali_linux",
     "level": "beginner",
-    "topic": "O‘tish",
+    "topic": "Jarayon va signallar",
     "text": "Boshqa papkaga qaysi buyruq bilan o‘tiladi?",
     "options": [
       {
@@ -842,7 +842,7 @@
     "id": "KA-004",
     "category": "kali_linux",
     "level": "beginner",
-    "topic": "Fayl",
+    "topic": "Fayl va kataloglar",
     "text": "Kichik matn faylini qaysi buyruq ekranga chiqaradi?",
     "options": [
       {
@@ -865,7 +865,7 @@
     "id": "KA-005",
     "category": "kali_linux",
     "level": "beginner",
-    "topic": "Yaratish",
+    "topic": "Fayl nomi va mazmuni",
     "text": "Yangi papka yaratish buyrug‘i qaysi?",
     "options": [
       {
@@ -888,7 +888,7 @@
     "id": "KA-006",
     "category": "kali_linux",
     "level": "beginner",
-    "topic": "Hisob",
+    "topic": "Hisob va guruhlar",
     "text": "Joriy foydalanuvchi nomini nima ko‘rsatadi?",
     "options": [
       {
@@ -911,7 +911,7 @@
     "id": "KA-007",
     "category": "kali_linux",
     "level": "beginner",
-    "topic": "Qo‘llanma",
+    "topic": "Terminal va buyruqlar",
     "text": "Buyruq qo‘llanmasini qaysi vosita ochadi?",
     "options": [
       {
@@ -934,7 +934,7 @@
     "id": "KA-008",
     "category": "kali_linux",
     "level": "beginner",
-    "topic": "Vaqt",
+    "topic": "Tarmoq va DNS",
     "text": "Tizim vaqtini qaysi buyruq chiqaradi?",
     "options": [
       {
@@ -957,7 +957,7 @@
     "id": "KA-009",
     "category": "kali_linux",
     "level": "beginner",
-    "topic": "Uy katalogi",
+    "topic": "Hisob va guruhlar",
     "text": "Terminalda ~ belgisi odatda qaysi papkani bildiradi?",
     "options": [
       {
@@ -980,7 +980,7 @@
     "id": "KA-010",
     "category": "kali_linux",
     "level": "beginner",
-    "topic": "Tozalash",
+    "topic": "Jurnal va texnik xizmat",
     "text": "Terminal ekranini qaysi buyruq tozalaydi?",
     "options": [
       {
@@ -1003,7 +1003,7 @@
     "id": "KA-011",
     "category": "kali_linux",
     "level": "junior",
-    "topic": "Yashirin fayllar",
+    "topic": "Fayl va kataloglar",
     "text": "Oddiy ls natijasida .env ko‘rinmadi. Qaysi buyruq uni ham chiqaradi?",
     "options": [
       {
@@ -1030,7 +1030,7 @@
     "id": "KA-012",
     "category": "kali_linux",
     "level": "junior",
-    "topic": "Fayl nomi",
+    "topic": "Fayl nomi va mazmuni",
     "text": "Joriy papkada «yangi reja.txt» bor. Qaysi buyruq uni bitta fayl sifatida o‘qiydi?",
     "options": [
       {
@@ -1057,7 +1057,7 @@
     "id": "KA-013",
     "category": "kali_linux",
     "level": "junior",
-    "topic": "Paketlar",
+    "topic": "Paket va xizmatlar",
     "text": "O‘rnatishdan oldin ombordagi paket ro‘yxatini yangilamoqchisiz. Qaysi amal mos?",
     "options": [
       {
@@ -1084,7 +1084,7 @@
     "id": "KA-014",
     "category": "kali_linux",
     "level": "junior",
-    "topic": "Ruxsatlar",
+    "topic": "Ruxsatlar va foydalanuvchilar",
     "text": "ls -l natijasida fayl ruxsati -rw-------. Kim faylni oddiy ruxsatlar bilan yoza oladi?",
     "options": [
       {
@@ -1111,7 +1111,7 @@
     "id": "KA-015",
     "category": "kali_linux",
     "level": "junior",
-    "topic": "Jarayonlar",
+    "topic": "Jarayon va signallar",
     "text": "CPU sarfi jonli o‘zgarishini terminalda kuzatish kerak. Qaysi vosita mos?",
     "options": [
       {
@@ -1138,7 +1138,7 @@
     "id": "KA-016",
     "category": "kali_linux",
     "level": "junior",
-    "topic": "Jurnallar",
+    "topic": "Jurnal va texnik xizmat",
     "text": "systemd tizimida faqat joriy yuklanish jurnalini ko‘rmoqchisiz. Nima ishlatasiz?",
     "options": [
       {
@@ -1165,7 +1165,7 @@
     "id": "KA-017",
     "category": "kali_linux",
     "level": "junior",
-    "topic": "Disk",
+    "topic": "Disk va fayl tizimi",
     "text": "Fayl tizimida necha gigabayt bo‘shligini bilish kerak. Qaysi buyruq mos?",
     "options": [
       {
@@ -1192,7 +1192,7 @@
     "id": "KA-018",
     "category": "kali_linux",
     "level": "junior",
-    "topic": "Interfeys",
+    "topic": "Tarmoq va DNS",
     "text": "O‘z kompyuteringizda interfeysga berilgan IP manzilni ko‘ring. Qaysi buyruq mos?",
     "options": [
       {
@@ -1219,7 +1219,7 @@
     "id": "KA-019",
     "category": "kali_linux",
     "level": "junior",
-    "topic": "Fayl oxiri",
+    "topic": "Fayl nomi va mazmuni",
     "text": "Katta jurnalning oxirgi 5 satri kerak. Qaysi buyruq mos?",
     "options": [
       {
@@ -1246,7 +1246,7 @@
     "id": "KA-020",
     "category": "kali_linux",
     "level": "junior",
-    "topic": "Guruhlar",
+    "topic": "Hisob va guruhlar",
     "text": "Joriy hisob qaysi guruhlarga kirishini tekshiryapsiz. Qaysi buyruq mos?",
     "options": [
       {
@@ -1273,7 +1273,7 @@
     "id": "KA-021",
     "category": "kali_linux",
     "level": "senior",
-    "topic": "Katalog ruxsati",
+    "topic": "Ruxsatlar va foydalanuvchilar",
     "text": "Guruh ma’lum nomdagi faylga kira olishi kerak, lekin papka nomlarini sanamasin. Ota yo‘llar ochiq. Katalogga qaysi guruh huquqi yetadi?",
     "options": [
       {
@@ -1300,7 +1300,7 @@
     "id": "KA-022",
     "category": "kali_linux",
     "level": "senior",
-    "topic": "Xizmat jurnali",
+    "topic": "Jurnal va texnik xizmat",
     "text": "Xato faqat bugun backup.service da yuz bergan. Boshqa xizmat yozuvlarisiz qaysi so‘rov mos?",
     "options": [
       {
@@ -1327,7 +1327,7 @@
     "id": "KA-023",
     "category": "kali_linux",
     "level": "senior",
-    "topic": "Disk inode",
+    "topic": "Disk va fayl tizimi",
     "text": "Diskda gigabaytlar bo‘sh, lekin juda ko‘p mayda fayldan keyin yangi fayl yaralmayapti. Avval qaysi ko‘rsatkich tekshiriladi?",
     "options": [
       {
@@ -1354,7 +1354,7 @@
     "id": "KA-024",
     "category": "kali_linux",
     "level": "senior",
-    "topic": "DNS",
+    "topic": "Tarmoq va DNS",
     "text": "O‘z ichki serveringiz IP orqali javob beradi, nom orqali topilmaydi. Tizimning nom yechish natijasini nima bilan tekshirasiz?",
     "options": [
       {
@@ -1381,7 +1381,7 @@
     "id": "KA-025",
     "category": "kali_linux",
     "level": "senior",
-    "topic": "Standart yo‘l",
+    "topic": "Terminal va buyruqlar",
     "text": "Ikki tarmoq interfeysi bor. Paket jo‘natmasdan 192.0.2.8 uchun yadro tanlaydigan yo‘lni qanday ko‘rasiz?",
     "options": [
       {
@@ -1408,7 +1408,7 @@
     "id": "KA-026",
     "category": "kali_linux",
     "level": "senior",
-    "topic": "Umask",
+    "topic": "Ruxsatlar va foydalanuvchilar",
     "text": "Dastur faylni 0666 bilan yaratadi. ACL yo‘q; yangi fayl faqat egasiga o‘qish va yozish uchun ochilsin. Qaysi umask mos?",
     "options": [
       {
@@ -1435,7 +1435,7 @@
     "id": "KA-027",
     "category": "kali_linux",
     "level": "senior",
-    "topic": "Signal",
+    "topic": "Jarayon va signallar",
     "text": "Xizmat hujjatida SIGTERM kelganda navbatni saqlab yopilishi aytilgan. Qaysi birinchi signal mos?",
     "options": [
       {
@@ -1462,7 +1462,7 @@
     "id": "KA-028",
     "category": "kali_linux",
     "level": "senior",
-    "topic": "Paket kelib chiqishi",
+    "topic": "Paket va xizmatlar",
     "text": "Bir paket ikki omborda bor. O‘rnatmasdan nomzod versiya va ustuvorliklarni ko‘rish kerak. Qaysi buyruq mos?",
     "options": [
       {
@@ -1489,7 +1489,7 @@
     "id": "KA-029",
     "category": "kali_linux",
     "level": "senior",
-    "topic": "Avtoyuklash",
+    "topic": "Paket va xizmatlar",
     "text": "systemd xizmati hozir ishlayapti, qayta yuklanganda ham ishga tushishi kerak. Install bo‘limi bor. Qaysi amal mos?",
     "options": [
       {
@@ -1516,7 +1516,7 @@
     "id": "KA-030",
     "category": "kali_linux",
     "level": "senior",
-    "topic": "Ochiq fayl",
+    "topic": "Disk va fayl tizimi",
     "text": "Katta jurnal o‘chirildi, lekin joy bo‘shamadi. Jarayon uni ochiq tutgan deb taxmin qilasiz. Qaysi tekshiruv mos?",
     "options": [
       {
@@ -1543,7 +1543,7 @@
     "id": "FR-001",
     "category": "frontend",
     "level": "beginner",
-    "topic": "HTML",
+    "topic": "HTML va semantika",
     "text": "Sahifaning asosiy sarlavhasi uchun qaysi teg mos?",
     "options": [
       {
@@ -1566,7 +1566,7 @@
     "id": "FR-002",
     "category": "frontend",
     "level": "beginner",
-    "topic": "Havola",
+    "topic": "HTML va semantika",
     "text": "Boshqa sahifaga havola yaratadigan teg qaysi?",
     "options": [
       {
@@ -1589,7 +1589,7 @@
     "id": "FR-003",
     "category": "frontend",
     "level": "beginner",
-    "topic": "Rasm",
+    "topic": "Rasm va media",
     "text": "Rasmning muqobil tavsifi qaysi atributda yoziladi?",
     "options": [
       {
@@ -1612,7 +1612,7 @@
     "id": "FR-004",
     "category": "frontend",
     "level": "beginner",
-    "topic": "CSS",
+    "topic": "CSS va joylashuv",
     "text": "Matn rangini qaysi CSS xossasi belgilaydi?",
     "options": [
       {
@@ -1635,7 +1635,7 @@
     "id": "FR-005",
     "category": "frontend",
     "level": "beginner",
-    "topic": "Tugma",
+    "topic": "Interfeys va tugmalar",
     "text": "Amal bajaruvchi oddiy tugma uchun qaysi HTML elementi mos?",
     "options": [
       {
@@ -1658,7 +1658,7 @@
     "id": "FR-006",
     "category": "frontend",
     "level": "beginner",
-    "topic": "Forma",
+    "topic": "Forma va validatsiya",
     "text": "Ko‘p satrli matn qayerga kiritiladi?",
     "options": [
       {
@@ -1681,7 +1681,7 @@
     "id": "FR-007",
     "category": "frontend",
     "level": "beginner",
-    "topic": "JavaScript",
+    "topic": "JavaScript asoslari",
     "text": "Mantiqiy rost qiymati qanday yoziladi?",
     "options": [
       {
@@ -1704,7 +1704,7 @@
     "id": "FR-008",
     "category": "frontend",
     "level": "beginner",
-    "topic": "Ro‘yxat",
+    "topic": "Animatsiya va samaradorlik",
     "text": "Tartib raqamli ro‘yxat qaysi teg bilan boshlanadi?",
     "options": [
       {
@@ -1727,7 +1727,7 @@
     "id": "FR-009",
     "category": "frontend",
     "level": "beginner",
-    "topic": "Bo‘shliq",
+    "topic": "Moslashuvchan dizayn",
     "text": "Element chegarasining ichidagi bo‘shliqni nima belgilaydi?",
     "options": [
       {
@@ -1750,7 +1750,7 @@
     "id": "FR-010",
     "category": "frontend",
     "level": "beginner",
-    "topic": "Klaviatura",
+    "topic": "Interfeys va tugmalar",
     "text": "Keyingi fokuslanadigan elementga odatda qaysi tugma o‘tkazadi?",
     "options": [
       {
@@ -1773,7 +1773,7 @@
     "id": "FR-011",
     "category": "frontend",
     "level": "junior",
-    "topic": "Yorliq",
+    "topic": "HTML va semantika",
     "text": "Input id=\"email\" bo‘lsa, label bosilganda shu maydon fokus olishi uchun nima yoziladi?",
     "options": [
       {
@@ -1800,7 +1800,7 @@
     "id": "FR-012",
     "category": "frontend",
     "level": "junior",
-    "topic": "DOM",
+    "topic": "DOM va hodisalar",
     "text": "id=\"title\" elementini bitta CSS selektor bilan tanlang. Qaysi ifoda mos?",
     "options": [
       {
@@ -1827,7 +1827,7 @@
     "id": "FR-013",
     "category": "frontend",
     "level": "junior",
-    "topic": "Standart amal",
+    "topic": "DOM va hodisalar",
     "text": "Forma submit hodisasida sahifa qayta yuklanmasin. Handler nima chaqiradi?",
     "options": [
       {
@@ -1854,7 +1854,7 @@
     "id": "FR-014",
     "category": "frontend",
     "level": "junior",
-    "topic": "Moslashuv",
+    "topic": "Moslashuvchan dizayn",
     "text": "Faqat ekran eni 600px yoki kichik bo‘lganda qoida ishlasin. Qaysi media shart mos?",
     "options": [
       {
@@ -1881,7 +1881,7 @@
     "id": "FR-015",
     "category": "frontend",
     "level": "junior",
-    "topic": "Flex",
+    "topic": "CSS va joylashuv",
     "text": "Ustma-ust turgan flex elementlar orasida 12px masofa kerak. Qaysi xossa bevosita mos?",
     "options": [
       {
@@ -1908,7 +1908,7 @@
     "id": "FR-016",
     "category": "frontend",
     "level": "junior",
-    "topic": "Massiv",
+    "topic": "JavaScript asoslari",
     "text": "[2, 4, 6].map(x => x / 2) natijasi qanday?",
     "options": [
       {
@@ -1935,7 +1935,7 @@
     "id": "FR-017",
     "category": "frontend",
     "level": "junior",
-    "topic": "Matn chiqarish",
+    "topic": "Xatolar va holat",
     "text": "Izohdagi <b> sahifada harflar sifatida ko‘rinsin. Qaysi xossaga yozasiz?",
     "options": [
       {
@@ -1962,7 +1962,7 @@
     "id": "FR-018",
     "category": "frontend",
     "level": "junior",
-    "topic": "Kataklar",
+    "topic": "CSS va joylashuv",
     "text": "Grid ichida teng enli uchta ustun kerak. Qaysi qiymat mos?",
     "options": [
       {
@@ -1989,7 +1989,7 @@
     "id": "FR-019",
     "category": "frontend",
     "level": "junior",
-    "topic": "Majburiy maydon",
+    "topic": "Forma va validatsiya",
     "text": "Bo‘sh input bilan standart forma yuborilmasin. Qaysi atribut mos?",
     "options": [
       {
@@ -2016,7 +2016,7 @@
     "id": "FR-020",
     "category": "frontend",
     "level": "junior",
-    "topic": "Rasm yuklash",
+    "topic": "Rasm va media",
     "text": "Uzun maqolaning pastidagi rasmlar ko‘rinishga yaqin kelganda yuklansin. Qaysi atribut mos?",
     "options": [
       {
@@ -2043,7 +2043,7 @@
     "id": "FR-021",
     "category": "frontend",
     "level": "senior",
-    "topic": "Fokusni tiklash",
+    "topic": "Forma va validatsiya",
     "text": "Dialogni tugma ochdi. Dialog yopilganda o‘sha tugma hali sahifada. Klaviatura foydalanuvchisi ishini qayerdan davom ettirsin?",
     "options": [
       {
@@ -2070,7 +2070,7 @@
     "id": "FR-022",
     "category": "frontend",
     "level": "senior",
-    "topic": "Poyga holati",
+    "topic": "Xatolar va holat",
     "text": "Qidiruvda eski so‘rov yangi so‘rovdan kech tugadi. Faqat oxirgi so‘rov natijasi chizilsin. Qaysi tekshiruv yetarli?",
     "options": [
       {
@@ -2097,7 +2097,7 @@
     "id": "FR-023",
     "category": "frontend",
     "level": "senior",
-    "topic": "Siljish",
+    "topic": "Moslashuvchan dizayn",
     "text": "Rasm kelguncha sahifa matni sakraydi. Rasm nisbati oldindan ma’lum. Qaysi yechim joyni avvaldan ajratadi?",
     "options": [
       {
@@ -2124,7 +2124,7 @@
     "id": "FR-024",
     "category": "frontend",
     "level": "senior",
-    "topic": "Hodisalar",
+    "topic": "DOM va hodisalar",
     "text": "Ro‘yxatga elementlar keyin ham qo‘shiladi. Har elementga tinglovchi qo‘shmasdan bosishni ushlash kerak. Qaysi usul mos?",
     "options": [
       {
@@ -2151,7 +2151,7 @@
     "id": "FR-025",
     "category": "frontend",
     "level": "senior",
-    "topic": "Uzun ro‘yxat",
+    "topic": "Animatsiya va samaradorlik",
     "text": "50 ming qatorning hammasi xotirada, ekranda 30 tasi ko‘rinadi. DOM tugunlarini kamaytirib aylantirishni saqlash kerak. Nima mos?",
     "options": [
       {
@@ -2178,7 +2178,7 @@
     "id": "FR-026",
     "category": "frontend",
     "level": "senior",
-    "topic": "Jonli xabar",
+    "topic": "Interfeys va tugmalar",
     "text": "Forma saqlanganda ekran o‘quvchi qisqa tasdiqni aytsin, fokus maydonda qolsin. Qaysi yechim mos?",
     "options": [
       {
@@ -2205,7 +2205,7 @@
     "id": "FR-027",
     "category": "frontend",
     "level": "senior",
-    "topic": "Rasm tanlash",
+    "topic": "Rasm va media",
     "text": "Bir suratning turli enli nusxalari bor. Qurilma zichligi va joy eniga mosini brauzer tanlasin. Qaysi juftlik mos?",
     "options": [
       {
@@ -2232,7 +2232,7 @@
     "id": "FR-028",
     "category": "frontend",
     "level": "senior",
-    "topic": "Animatsiya",
+    "topic": "Animatsiya va samaradorlik",
     "text": "Foydalanuvchi tizimda harakatni kamaytirishni tanlagan. Faqat shu holatda dekorativ animatsiyani to‘xtatish kerak. Nima mos?",
     "options": [
       {
@@ -2259,7 +2259,7 @@
     "id": "FR-029",
     "category": "frontend",
     "level": "senior",
-    "topic": "Asosiy oqim",
+    "topic": "JavaScript asoslari",
     "text": "Uzun hisoblash tugma bosilishlarini kechiktiryapti. Hisob DOMga tegmaydi va brauzerda qolishi shart. Qayerda bajarasiz?",
     "options": [
       {
@@ -2286,7 +2286,7 @@
     "id": "FR-030",
     "category": "frontend",
     "level": "senior",
-    "topic": "Xatoni bog‘lash",
+    "topic": "Xatolar va holat",
     "text": "Formada uchta maydon bor, bittasida xato. Fokus shu maydonga kelganda izoh ham o‘qilsin. Qaysi yechim mos?",
     "options": [
       {
@@ -2313,7 +2313,7 @@
     "id": "BA-001",
     "category": "backend",
     "level": "beginner",
-    "topic": "HTTP",
+    "topic": "API va HTTP",
     "text": "Ma’lumotni o‘qish uchun odatda qaysi HTTP usuli ishlatiladi?",
     "options": [
       {
@@ -2336,7 +2336,7 @@
     "id": "BA-002",
     "category": "backend",
     "level": "beginner",
-    "topic": "API",
+    "topic": "API va HTTP",
     "text": "API mijozga nimani beradi?",
     "options": [
       {
@@ -2359,7 +2359,7 @@
     "id": "BA-003",
     "category": "backend",
     "level": "beginner",
-    "topic": "JSON",
+    "topic": "JSON va kontent",
     "text": "JSON obyektining kaliti qanday yoziladi?",
     "options": [
       {
@@ -2382,7 +2382,7 @@
     "id": "BA-004",
     "category": "backend",
     "level": "beginner",
-    "topic": "Baza",
+    "topic": "Ma’lumotlar bazasi",
     "text": "Jadvaldagi bitta yozuv nima deb ataladi?",
     "options": [
       {
@@ -2405,7 +2405,7 @@
     "id": "BA-005",
     "category": "backend",
     "level": "beginner",
-    "topic": "Kalit",
+    "topic": "Autentifikatsiya va ruxsat",
     "text": "Qatorni yagona aniqlaydigan maydon nima?",
     "options": [
       {
@@ -2428,7 +2428,7 @@
     "id": "BA-006",
     "category": "backend",
     "level": "beginner",
-    "topic": "Validatsiya",
+    "topic": "Validatsiya va parametrlar",
     "text": "Kiritilgan qiymat qoidaga mosligini tekshirish nima?",
     "options": [
       {
@@ -2451,7 +2451,7 @@
     "id": "BA-007",
     "category": "backend",
     "level": "beginner",
-    "topic": "Autentifikatsiya",
+    "topic": "Autentifikatsiya va ruxsat",
     "text": "Hisobga kirishda shaxsni tekshirish nima?",
     "options": [
       {
@@ -2474,7 +2474,7 @@
     "id": "BA-008",
     "category": "backend",
     "level": "beginner",
-    "topic": "Kesh",
+    "topic": "Keshlash va samaradorlik",
     "text": "Tez qayta foydalanish uchun saqlangan nusxa nima?",
     "options": [
       {
@@ -2497,7 +2497,7 @@
     "id": "BA-009",
     "category": "backend",
     "level": "beginner",
-    "topic": "Jurnal",
+    "topic": "Tranzaksiya va yaxlitlik",
     "text": "Serverdagi xatolar odatda qayerga qayd etiladi?",
     "options": [
       {
@@ -2520,7 +2520,7 @@
     "id": "BA-010",
     "category": "backend",
     "level": "beginner",
-    "topic": "Holat kodi",
+    "topic": "API va HTTP",
     "text": "Resurs topilmaganda qaysi HTTP kodi mos?",
     "options": [
       {
@@ -2543,7 +2543,7 @@
     "id": "BA-011",
     "category": "backend",
     "level": "junior",
-    "topic": "Yaratish",
+    "topic": "JSON va kontent",
     "text": "POST yangi buyurtma yaratdi. Yaratilgan resursni bildiradigan kod qaysi?",
     "options": [
       {
@@ -2570,7 +2570,7 @@
     "id": "BA-012",
     "category": "backend",
     "level": "junior",
-    "topic": "Satr filtri",
+    "topic": "Validatsiya va parametrlar",
     "text": "users jadvalidan faqat active=1 qatorlar kerak. Qaysi SQL qismi mos?",
     "options": [
       {
@@ -2597,7 +2597,7 @@
     "id": "BA-013",
     "category": "backend",
     "level": "junior",
-    "topic": "Noyob qiymat",
+    "topic": "Ma’lumotlar bazasi",
     "text": "Bazaga bir email ikki marta yozilmasin. Qaysi cheklov mos?",
     "options": [
       {
@@ -2624,7 +2624,7 @@
     "id": "BA-014",
     "category": "backend",
     "level": "junior",
-    "topic": "Parametr",
+    "topic": "Validatsiya va parametrlar",
     "text": "Ismda apostrof bo‘lishi mumkin. SQLite so‘roviga ismni qanday uzatasiz?",
     "options": [
       {
@@ -2651,7 +2651,7 @@
     "id": "BA-015",
     "category": "backend",
     "level": "junior",
-    "topic": "Avtorizatsiya",
+    "topic": "Autentifikatsiya va ruxsat",
     "text": "Hisob tizimga kirgan, lekin hujjatni tahrirlash huquqi yo‘q. Qaysi kod mos?",
     "options": [
       {
@@ -2678,7 +2678,7 @@
     "id": "BA-016",
     "category": "backend",
     "level": "junior",
-    "topic": "Chegara",
+    "topic": "API dizayni va sahifalash",
     "text": "API yoshni 0–120 oralig‘ida qabul qiladi. Mijoz 135 yubordi. Qayerda qoida majburiy tekshiriladi?",
     "options": [
       {
@@ -2705,7 +2705,7 @@
     "id": "BA-017",
     "category": "backend",
     "level": "junior",
-    "topic": "Bog‘lanish",
+    "topic": "Bog‘lanish va vaqt",
     "text": "Buyurtma mavjud mijozga tegishli bo‘lsin. Qaysi baza cheklovi mos?",
     "options": [
       {
@@ -2732,7 +2732,7 @@
     "id": "BA-018",
     "category": "backend",
     "level": "junior",
-    "topic": "Vaqt tugashi",
+    "topic": "Bog‘lanish va vaqt",
     "text": "Tashqi servis javobsiz qoldi. Ishchi cheksiz kutmasligi uchun nima sozlanadi?",
     "options": [
       {
@@ -2759,7 +2759,7 @@
     "id": "BA-019",
     "category": "backend",
     "level": "junior",
-    "topic": "Sahifalash",
+    "topic": "API dizayni va sahifalash",
     "text": "API dastlabki sahifada 20 ta yozuv qaytarishi kerak. SQLda sonni nima cheklaydi?",
     "options": [
       {
@@ -2786,7 +2786,7 @@
     "id": "BA-020",
     "category": "backend",
     "level": "junior",
-    "topic": "Kontent turi",
+    "topic": "JSON va kontent",
     "text": "Server JSON javob qaytaryapti. Qaysi Content-Type mos?",
     "options": [
       {
@@ -2813,7 +2813,7 @@
     "id": "BA-021",
     "category": "backend",
     "level": "senior",
-    "topic": "Tranzaksiya",
+    "topic": "Tranzaksiya va yaxlitlik",
     "text": "Bir balansdan yechish va boshqasiga qo‘shish birga bajarilishi shart. Ikkinchi yozuv xato qilsa nima kerak?",
     "options": [
       {
@@ -2840,7 +2840,7 @@
     "id": "BA-022",
     "category": "backend",
     "level": "senior",
-    "topic": "Idempotentlik",
+    "topic": "API dizayni va sahifalash",
     "text": "Buyurtma saqlandi, javob yo‘lda yo‘qoldi. Takroriy POST o‘sha buyurtmani qaytarsin. Nima mos?",
     "options": [
       {
@@ -2867,7 +2867,7 @@
     "id": "BA-023",
     "category": "backend",
     "level": "senior",
-    "topic": "Ombor qoldig‘i",
+    "topic": "Navbat va monitoring",
     "text": "Omborda bitta mahsulot qoldi. Parallel ikki xarid manfiy qoldiq bermasligi kerak. Qaysi yozuv mos?",
     "options": [
       {
@@ -2894,7 +2894,7 @@
     "id": "BA-024",
     "category": "backend",
     "level": "senior",
-    "topic": "Kesh kaliti",
+    "topic": "Keshlash va samaradorlik",
     "text": "Ikki tashkilotda bir xil hujjat raqamlari bor. Vakolat avval tekshiriladi. Keshda aralashishni nima oldini oladi?",
     "options": [
       {
@@ -2921,7 +2921,7 @@
     "id": "BA-025",
     "category": "backend",
     "level": "senior",
-    "topic": "Yo‘qolgan tahrir",
+    "topic": "Tranzaksiya va yaxlitlik",
     "text": "Ikki muharrir bir versiyani ochdi. Eskirgan saqlash ikkinchi tahrirni bosmasin. Nima mos?",
     "options": [
       {
@@ -2948,7 +2948,7 @@
     "id": "BA-026",
     "category": "backend",
     "level": "senior",
-    "topic": "Barqaror sahifa",
+    "topic": "Bog‘lanish va vaqt",
     "text": "Lenta yangilanmoqda, vaqtlar teng kelishi mumkin. Keyingi sahifani oxirgi yozuvdan aniq davom ettirish kerak. Qaysi kursor mos?",
     "options": [
       {
@@ -2975,7 +2975,7 @@
     "id": "BA-027",
     "category": "backend",
     "level": "senior",
-    "topic": "Xabar navbati",
+    "topic": "Navbat va monitoring",
     "text": "Buyurtma va xabarnoma turli tizimda. Commitdan keyin jarayon uzilsa ham jo‘natish vazifasi saqlansin. Nima mos?",
     "options": [
       {
@@ -3002,7 +3002,7 @@
     "id": "BA-028",
     "category": "backend",
     "level": "senior",
-    "topic": "Korrelyatsiya",
+    "topic": "Navbat va monitoring",
     "text": "Bitta so‘rov uchta xizmatdan o‘tadi. Tokenni jurnalga yozmasdan izlarini bog‘lash kerak. Qaysi qiymat mos?",
     "options": [
       {
@@ -3029,7 +3029,7 @@
     "id": "BA-029",
     "category": "backend",
     "level": "senior",
-    "topic": "Indeks",
+    "topic": "Ma’lumotlar bazasi",
     "text": "Yirik jadvalda tenant_id tengligi bilan filtrlab created_at bo‘yicha saralaysiz. Qaysi oddiy B-tree indeks eng mos?",
     "options": [
       {
@@ -3056,7 +3056,7 @@
     "id": "BA-030",
     "category": "backend",
     "level": "senior",
-    "topic": "Ortiqcha yuk",
+    "topic": "Keshlash va samaradorlik",
     "text": "Tashqi servis 429 va Retry-After: 20 qaytardi. Vazifa xavfsiz takrorlanadi va urinishlar cheklangan. Qachon qayta yuborasiz?",
     "options": [
       {

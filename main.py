@@ -3,9 +3,10 @@ import asyncio
 import json
 import os
 import threading
+import logging
+from logging.handlers import RotatingFileHandler
 from contextlib import suppress
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from pathlib import Path
 from aiogram import Bot, Dispatcher, F
 from aiogram.types import (
     Message,
@@ -23,37 +24,12 @@ from services import admin_data, generator, features
 from services.bank import seed_bank
 from keyboards import go, chunks, view, button as b
 
-BASE_DIR = Path(__file__).resolve().parent
-
-
-def _resolve_index_html() -> Path | None:
-    candidates = [
-        BASE_DIR / "index.html",
-        BASE_DIR / "webapp" / "index.html",
-    ]
-    for path in candidates:
-        if path.is_file():
-            return path
-    return None
-
 
 class _KeepAliveHandler(BaseHTTPRequestHandler):
     def do_GET(self):
-        html_path = _resolve_index_html()
-        if html_path:
-            content = html_path.read_bytes()
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("Content-Length", str(len(content)))
-            self.end_headers()
-            self.wfile.write(content)
-        else:
-            body = b"Bot is running!"
-            self.send_response(200)
-            self.send_header("Content-Type", "text/plain; charset=utf-8")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Bot is running!")
 
     def log_message(self, format, *args):
         pass
@@ -135,8 +111,27 @@ async def notify_new_user(bot, uid, name, username):
             await bot.send_message(admin_id, text, parse_mode="HTML")
 
 
+def setup_logging():
+    logdir=os.path.join(os.path.dirname(__file__),"logs")
+    os.makedirs(logdir,exist_ok=True)
+    handler=RotatingFileHandler(os.path.join(logdir,"bot.log"),maxBytes=2_000_000,backupCount=4,encoding="utf-8")
+    logging.basicConfig(level=logging.INFO,handlers=[handler],format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+
+
 def dispatcher(db):
     dp = Dispatcher(events_isolation=SimpleEventIsolation())
+
+    @dp.errors()
+    async def global_error(event, exception):
+        logging.exception("Unhandled Telegram update error",exc_info=exception)
+        upd=event.update
+        msg=getattr(upd,"message",None)
+        if msg and msg.chat.type=="private":
+            with suppress(Exception): await msg.answer("Kutilmagan texnik xatolik yuz berdi. Xatolik qayd etildi, birozdan so‘ng qayta urinib ko‘ring.")
+        cq=getattr(upd,"callback_query",None)
+        if cq:
+            with suppress(Exception): await cq.answer("Xatolik yuz berdi. Qayta urinib ko‘ring.",show_alert=True)
+        return True
 
     @dp.message(F.chat.type == "private")
     async def on_message(m: Message, bot: Bot):
@@ -150,26 +145,22 @@ def dispatcher(db):
         try:
             if cmd == "/admin":
                 v = await admin.route(db, uid, go("admin"), bot)
-            elif cmd == "/start" and len(parts) > 1 and parts[1].startswith("ref_"):
+            elif cmd == "/start" and len(parts)>1 and parts[1].startswith("ref_"):
                 if first:
-                    try:
-                        features.record_referral(db, int(parts[1][4:]), uid)
-                    except ValueError:
-                        pass
+                    try: features.record_referral(db, int(parts[1][4:]), uid)
+                    except ValueError: pass
                 v = user.home(db, uid, user.greeting(name, who.username))
             elif cmd == "/cancel":
-                db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,0)", (uid,))
+                db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,0)",(uid,))
                 db.form(uid, {})
                 v = admin.menu() if uid in ADMINS else user.home(db, uid)
-            elif cmd != "/start" and db.rows(
-                "SELECT active FROM tutor_state WHERE uid=? AND active=1", (uid,)
-            ):
-                db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,0)", (uid,))
-                answer = await asyncio.to_thread(features.tutor_answer, txt)
-                v = view(
-                    "🤖 AI ustoz\n\n" + answer,
-                    [[b("❓ Yana savol berish", "tutor")], [b("🏠 Bosh menyu", "home")]],
-                )
+            elif cmd != "/start" and db.rows("SELECT active FROM tutor_state WHERE uid=? AND active=1",(uid,)):
+                db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,0)",(uid,))
+                if not features.tutor_allowed(db,uid):
+                    v=view("⏳ AI ustoz so‘rovlari limiti: 60 soniyada 8 ta. Biroz kutib qayta urinib ko‘ring.",[[b("🏠 Bosh menyu","home")]])
+                else:
+                    answer = await asyncio.to_thread(features.tutor_answer, txt)
+                    v = view("🤖 AI ustoz\n\n"+answer, [[b("❓ Yana savol berish", "tutor")],[b("🏠 Bosh menyu", "home")]])
             elif cmd != "/start" and uid in ADMINS and db.form(uid):
                 admin.guard(uid, True)
                 records = None
@@ -208,10 +199,15 @@ def dispatcher(db):
         ):
             await c.answer("Faqat shaxsiy chatda.")
             return
-        await c.answer()
+        try:
+            await c.answer()
+        except Exception as e:
+            logging.info("Callback answer expired/invalid: %s",e)
+        db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,0)",(uid,))
         db.identify(uid, c.from_user.full_name, c.from_user.username or "")
         try:
             a = db.resolve(uid, c.data)
+            if a["name"] == "tutor": db.write("INSERT OR REPLACE INTO tutor_state VALUES(?,1)",(uid,))
             if a["name"].startswith("ad"):
                 v = await admin.route(db, uid, a, bot)
             else:
@@ -219,6 +215,9 @@ def dispatcher(db):
                 v = await user.route(db, uid, a, bot)
         except ValueError as e:
             v = view(str(e), [[b("⬅️ Orqaga", "admin" if uid in ADMINS else "home")]])
+        except Exception:
+            logging.exception("Callback route failed uid=%s",uid)
+            v=view("Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko‘ring.",[[b("🏠 Bosh menyu","home")]])
         await render(bot, db, uid, v, c.message.message_id)
 
     return dp
@@ -287,6 +286,7 @@ async def polling(db):
 
 
 if __name__ == "__main__":
+    setup_logging()
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "command", choices=["run", "init", "check"], default="run", nargs="?"

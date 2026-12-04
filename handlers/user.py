@@ -121,8 +121,15 @@ async def route(db, uid, a, bot):
         done = feat.daily(db, uid)
         if done:
             return view(f"🔥 Bugungi vazifani bajargansiz!\nSeriya: {feat.streak(db,uid)} kun", [[b("📊 Statistika", "stats")], [b("🏠 Bosh menyu", "home")]])
-        status, r = game.start(db, uid, "cybersecurity", "beginner", repeat=True)
-        if status != "ok": return view("Kunlik quizni boshlash uchun faol quizni tugating yoki yoping.", [[b("🏠 Bosh menyu", "home")]])
+        candidates=[]
+        for pref in data.prefs(db,uid):
+            if (pref['cat'],pref['lvl']) not in candidates: candidates.append((pref['cat'],pref['lvl']))
+        candidates.extend((cat,lvl) for cat in CATS for lvl in LEVELS if (cat,lvl) not in candidates)
+        status,r="short",0
+        for cat,lvl in candidates:
+            status,r=game.start(db,uid,cat,lvl,repeat=True)
+            if status in ("ok","conflict"): break
+        if status != "ok": return view("Kunlik aralash vazifa uchun faol quizni tugating yoki keyinroq urinib ko‘ring.", [[b("🏠 Bosh menyu", "home")]])
         feat.set_daily(db, uid, r)
         return display(db, uid, r)
     if name == "stats":
@@ -132,7 +139,10 @@ async def route(db, uid, a, bot):
     if name == "learning_path":
         return view(feat.path_text(db,uid), [[b("🎚 Yo‘nalish tanlash", "levels", cat="cybersecurity")], [b("🏠 Bosh menyu", "home")]])
     if name == "tournament":
-        return view(feat.tournament_text(db), [[b("🔄 Yangilash", "tournament")], [b("🏠 Bosh menyu", "home")]])
+        return view(feat.tournament_text(db), [[b("➕ Turnirga qo‘shilish", "tournament_join")],[b("🔄 Yangilash", "tournament")], [b("🏠 Bosh menyu", "home")]])
+    if name == "tournament_join":
+        week=feat.join_tournament(db,uid)
+        return view("✅ Turnirga qo‘shildingiz: "+week+"\nEndi oddiy quizlarda olgan ballaringiz turnir hisobiga qo‘shiladi.",[[b("🏆 Turnir jadvali","tournament")],[b("🏠 Bosh menyu","home")]])
     if name == "referral":
         me = await bot.get_me()
         count = feat.referral_count(db,uid)
@@ -187,10 +197,13 @@ async def route(db, uid, a, bot):
                 )
     if name == "start":
         if not a.get("source") and not a.get("topic"):
-            completed = {x["lvl"] for x in db.rows("SELECT lvl FROM runs WHERE uid=? AND cat=? AND mode='normal' AND state='done' GROUP BY lvl", (uid, a["cat"]))}
+            completed=set()
+            for rr in db.rows("SELECT r,lvl FROM runs WHERE uid=? AND cat=? AND mode='normal' AND state='done'",(uid,a["cat"])):
+                score=db.rows("SELECT count(*) n,coalesce(sum(ok),0) good FROM answers WHERE r=?",(rr['r'],))[0]
+                if score['n'] and score['good']/score['n'] >= 0.70: completed.add(rr['lvl'])
             required = {"beginner": set(), "junior": {"beginner"}, "senior": {"beginner", "junior"}}
             if not required.get(a["lvl"], set()).issubset(completed):
-                raise ValueError("Bu bosqich hali yopiq. Avval oldingi darajani tugating.")
+                raise ValueError("Keyingi daraja uchun oldingi bosqichda kamida 70% natija kerak.")
         status, r = game.start(db, uid, **{k: v for k, v in a.items() if k != "name"})
         if status == "ok":
             return display(db, uid, r)
@@ -214,6 +227,12 @@ async def route(db, uid, a, bot):
         run_now = db.rows("SELECT state FROM runs WHERE r=?", (a["r"],))
         if run_now and run_now[0]["state"] == "done":
             feat.award_badges(db,uid)
+            inviter=feat.confirm_referral(db,uid)
+            if inviter:
+                with __import__('contextlib').suppress(Exception):
+                    await bot.send_message(inviter,"🎉 Taklifingiz tasdiqlandi! Do‘stingiz birinchi quizini yakunladi. Referal mukofoti va progress hisoblandi.")
+                with __import__('contextlib').suppress(Exception):
+                    await bot.send_message(uid,"🎁 Birinchi quiz uchun referal bonusingiz faollashtirildi!")
         res = display(db, uid, a["r"])
         run, q, ans = game.screen(db, uid, a["r"])
         if run["state"] == "done" and a["pos"] == run["n"]:

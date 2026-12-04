@@ -25,16 +25,27 @@ CREATE INDEX IF NOT EXISTS report ON answers(q,uid,a);
 CREATE TABLE IF NOT EXISTS chances(uid INTEGER,q TEXT,week TEXT,PRIMARY KEY(uid,q,week));
 CREATE TABLE IF NOT EXISTS settings(uid INTEGER PRIMARY KEY,mode TEXT);
 CREATE TABLE IF NOT EXISTS notices(a INTEGER,uid INTEGER,PRIMARY KEY(a,uid));
-CREATE TABLE IF NOT EXISTS buttons(token TEXT PRIMARY KEY,uid INTEGER,action TEXT,UNIQUE(uid,action));
+CREATE TABLE IF NOT EXISTS buttons(token TEXT PRIMARY KEY,uid INTEGER,action TEXT,expires INTEGER,UNIQUE(uid,action));
 CREATE TABLE IF NOT EXISTS forms(uid INTEGER PRIMARY KEY,body TEXT);
 CREATE TABLE IF NOT EXISTS panels(uid INTEGER,last INTEGER,ids TEXT,PRIMARY KEY(uid,last));
 CREATE TABLE IF NOT EXISTS effects(token TEXT PRIMARY KEY,status TEXT);
 CREATE TABLE IF NOT EXISTS jobs(day TEXT,cat TEXT,lvl TEXT,status TEXT,tries INTEGER,lease TEXT,body TEXT,note TEXT,PRIMARY KEY(day,cat,lvl));
 CREATE TABLE IF NOT EXISTS daily(uid INTEGER,day TEXT,run INTEGER,PRIMARY KEY(uid,day));
 CREATE TABLE IF NOT EXISTS achievements(uid INTEGER,badge TEXT,earned TEXT,PRIMARY KEY(uid,badge));
-CREATE TABLE IF NOT EXISTS referrals(inviter INTEGER,invitee INTEGER UNIQUE,stamp TEXT,PRIMARY KEY(inviter,invitee));
+CREATE TABLE IF NOT EXISTS referrals(inviter INTEGER,invitee INTEGER UNIQUE,stamp TEXT,status TEXT DEFAULT 'pending',confirmed_at TEXT,PRIMARY KEY(inviter,invitee));
 CREATE TABLE IF NOT EXISTS tutor_state(uid INTEGER PRIMARY KEY,active INTEGER DEFAULT 0);
-CREATE TABLE IF NOT EXISTS tournament_entries(uid INTEGER,week TEXT,points INTEGER DEFAULT 0,PRIMARY KEY(uid,week));
+CREATE TABLE IF NOT EXISTS tournament_entries(uid INTEGER,week TEXT,points INTEGER DEFAULT 0,joined TEXT,PRIMARY KEY(uid,week));
+CREATE TABLE IF NOT EXISTS tutor_limits(uid INTEGER PRIMARY KEY,window_start REAL NOT NULL,count INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS user_prefs(uid INTEGER PRIMARY KEY,language TEXT DEFAULT 'uz-Latn',streak_reminders INTEGER DEFAULT 1,freeze_count INTEGER DEFAULT 2,timezone TEXT DEFAULT 'Asia/Tashkent');
+CREATE TABLE IF NOT EXISTS spaced_repetition(uid INTEGER,q TEXT,due TEXT,interval INTEGER DEFAULT 1,ease REAL DEFAULT 2.5,PRIMARY KEY(uid,q));
+CREATE TABLE IF NOT EXISTS duels(id TEXT PRIMARY KEY,inviter INTEGER,invitee INTEGER,questions TEXT,state TEXT,created TEXT,ends TEXT,winner INTEGER);
+CREATE TABLE IF NOT EXISTS duel_answers(duel TEXT,uid INTEGER,pos INTEGER,choice INTEGER,ok INTEGER,stamp TEXT,PRIMARY KEY(duel,uid,pos));
+CREATE TABLE IF NOT EXISTS certificates(id INTEGER PRIMARY KEY,uid INTEGER,cat TEXT,lvl TEXT,score INTEGER,issued TEXT,path TEXT);
+CREATE TABLE IF NOT EXISTS daily_reminders(uid INTEGER,day TEXT,sent INTEGER DEFAULT 0,PRIMARY KEY(uid,day));
+CREATE TABLE IF NOT EXISTS streak_freezes(uid INTEGER,day TEXT,PRIMARY KEY(uid,day));
+CREATE TABLE IF NOT EXISTS bonus_points(uid INTEGER,source TEXT,ref TEXT,points INTEGER,stamp TEXT,PRIMARY KEY(uid,source,ref));
+CREATE TABLE IF NOT EXISTS quiz_seen(uid INTEGER,q TEXT,last_seen TEXT,seen_count INTEGER DEFAULT 1,PRIMARY KEY(uid,q));
+CREATE TABLE IF NOT EXISTS tournament_config(week TEXT PRIMARY KEY,starts TEXT,ends TEXT,status TEXT DEFAULT 'open');
 """
 
 
@@ -44,8 +55,16 @@ class Store:
 
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.tx() as c:
-            c.executescript(SCHEMA)
+        # WAL improves concurrent reader/writer behaviour; every operation owns its connection.
+        c0 = sqlite3.connect(self.path, timeout=20)
+        try:
+            c0.execute("PRAGMA journal_mode=WAL")
+            c0.execute("PRAGMA synchronous=NORMAL")
+            c0.executescript(SCHEMA)
+            self._migrate(c0)
+            c0.commit()
+        finally:
+            c0.close()
         with self.tx() as c:
             for q in seed_bank():
                 if not c.execute(
@@ -53,10 +72,25 @@ class Store:
                 ).fetchone():
                     self.put(c, q)
 
+    def _migrate(self, c):
+        def cols(table):
+            return {r[1] for r in c.execute(f"PRAGMA table_info({table})")}
+        if "expires" not in cols("buttons"):
+            c.execute("ALTER TABLE buttons ADD COLUMN expires INTEGER")
+        if "status" not in cols("referrals"):
+            c.execute("ALTER TABLE referrals ADD COLUMN status TEXT NOT NULL DEFAULT 'pending'")
+        if "confirmed_at" not in cols("referrals"):
+            c.execute("ALTER TABLE referrals ADD COLUMN confirmed_at TEXT")
+        if "joined" not in cols("tournament_entries"):
+            c.execute("ALTER TABLE tournament_entries ADD COLUMN joined TEXT")
+        c.execute("CREATE INDEX IF NOT EXISTS buttons_expiry ON buttons(expires)")
+        c.execute("CREATE INDEX IF NOT EXISTS referral_status ON referrals(status,invitee)")
+
     @contextmanager
     def tx(self):
-        c = sqlite3.connect(self.path, timeout=15)
+        c = sqlite3.connect(self.path, timeout=20)
         c.row_factory = sqlite3.Row
+        c.execute("PRAGMA busy_timeout=20000")
         try:
             c.execute("BEGIN IMMEDIATE")
             yield c
@@ -67,8 +101,19 @@ class Store:
         finally:
             c.close()
 
+    @contextmanager
+    def read(self):
+        # URI mode=ro guarantees SELECT paths cannot accidentally mutate the database.
+        c = sqlite3.connect(f"file:{self.path.as_posix()}?mode=ro", uri=True, timeout=20)
+        c.row_factory = sqlite3.Row
+        c.execute("PRAGMA busy_timeout=20000")
+        try:
+            yield c
+        finally:
+            c.close()
+
     def rows(self, sql, args=()):
-        with self.tx() as c:
+        with self.read() as c:
             return [dict(x) for x in c.execute(sql, args)]
 
     def write(self, sql, args=()):
@@ -118,15 +163,20 @@ class Store:
             return first
 
     def token(self, uid, action):
+        import time
         body = dump(action)
         with self.tx() as c:
+            now_ts = int(time.time())
+            c.execute("DELETE FROM buttons WHERE expires IS NOT NULL AND expires<?", (now_ts,))
+            # Bound growth even if a deployment has legacy non-expiring rows.
+            c.execute("DELETE FROM buttons WHERE rowid IN (SELECT rowid FROM buttons ORDER BY rowid DESC LIMIT -1 OFFSET 50000)")
             row = c.execute(
-                "SELECT token FROM buttons WHERE uid=? AND action=?", (uid, body)
+                "SELECT token FROM buttons WHERE uid=? AND action=? AND (expires IS NULL OR expires>?)", (uid, body, now_ts)
             ).fetchone()
             if row:
                 return row[0]
             key = secrets.token_urlsafe(9)
-            c.execute("INSERT INTO buttons VALUES(?,?,?)", (key, uid, body))
+            c.execute("INSERT INTO buttons(token,uid,action,expires) VALUES(?,?,?,?)", (key, uid, body, now_ts + 7*86400))
             return key
 
     def resolve(self, uid, key):
