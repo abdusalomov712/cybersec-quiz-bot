@@ -6,3 +6,5 @@ __pycache__/
 logs/
 .env.txt
 logs/
+*.db-wal
+*.db-shm
