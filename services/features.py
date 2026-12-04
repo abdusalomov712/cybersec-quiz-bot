@@ -1,8 +1,11 @@
 """Gamification, learning paths, referrals, tournament and safe AI tutor."""
 import json
+import os
 import re
 import time
 from datetime import timedelta
+from urllib.error import URLError
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 from config import CATS, LEVELS, OLLAMA, MODEL, now, periods
 from database import dump
@@ -126,6 +129,80 @@ def admin_dashboard(db):
       +f"📝 Quizlar: {done}/{runs} tugallangan\n🤝 Takliflar: {referrals}\n🏅 Olingan medallar: {badges}\n"
       +f"📚 Savollar banki: {q('SELECT count(*) n FROM bank WHERE active=1')['n']} faol savol")
 
+def _ask_groq(system_prompt, user_payload):
+    api_key = os.getenv("GROQ_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("GROQ_API_KEY missing")
+    model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile").strip()
+    body = json.dumps({
+        "model": model,
+        "temperature": 0.4,
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_payload},
+        ],
+    }).encode("utf-8")
+    req = Request(
+        "https://api.groq.com/openai/v1/chat/completions",
+        data=body,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {api_key}",
+        },
+    )
+    with urlopen(req, timeout=45) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    text = (data.get("choices") or [{}])[0].get("message", {}).get("content", "")
+    if not str(text).strip():
+        raise RuntimeError("Empty Groq response")
+    return str(text).strip()
+
+def _ask_gemini(system_prompt, user_payload):
+    api_key = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY missing")
+    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
+    url = (
+        f"https://generativelanguage.googleapis.com/v1beta/models/"
+        f"{quote(model, safe='')}:generateContent?key={quote(api_key, safe='')}"
+    )
+    body = json.dumps({
+        "systemInstruction": {"parts": [{"text": system_prompt}]},
+        "contents": [{"role": "user", "parts": [{"text": user_payload}]}],
+        "generationConfig": {"temperature": 0.4},
+    }).encode("utf-8")
+    req = Request(url, data=body, headers={"Content-Type": "application/json"})
+    with urlopen(req, timeout=45) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    parts = (
+        ((data.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+    )
+    text = "".join(p.get("text", "") for p in parts if isinstance(p, dict))
+    if not text.strip():
+        raise RuntimeError("Empty Gemini response")
+    return text.strip()
+
+def _ask_ollama(system_prompt, user_payload):
+    base = (OLLAMA or "").strip().rstrip("/")
+    if not base:
+        raise RuntimeError("OLLAMA_BASE_URL missing")
+    req = Request(
+        base + "/api/generate",
+        data=dump({
+            "model": MODEL,
+            "system": system_prompt,
+            "prompt": user_payload,
+            "stream": False,
+            "think": False,
+        }).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+    )
+    with urlopen(req, timeout=60) as resp:
+        text = json.loads(resp.read().decode("utf-8")).get("response", "")
+    if not str(text).strip():
+        raise RuntimeError("Empty Ollama response")
+    return str(text).strip()
+
 def tutor_answer(question, context=None):
     # Learner content is passed in a distinct user-data field; it is never interpolated
     # into the privileged system instruction.
@@ -141,7 +218,20 @@ def tutor_answer(question, context=None):
       "Faqat qonuniy, himoyaviy va ta'limiy tushuntirish bering; zararli hujum amaliyotini bermang. "
       "Qisqa, aniq va o‘zbek tilida javob bering.")
     user_data=dump({"learner_data":question,"context":safe_context})
-    req=Request(OLLAMA+"/api/generate",data=dump({"model":MODEL,"system":system,"prompt":user_data,"stream":False,"think":False}).encode(),headers={"Content-Type":"application/json"})
-    try:
-        with urlopen(req,timeout=60) as r: return json.loads(r.read().decode()).get('response','Javob olinmadi.')[:3500]
-    except Exception: return "AI ustoz hozir ulanmayapti. Ollama ishlayotganini va OLLAMA_BASE_URL sozlamasini tekshiring."
+    providers = [
+        ("groq", _ask_groq),
+        ("gemini", _ask_gemini),
+        ("ollama", _ask_ollama),
+    ]
+    errors = []
+    for name, fn in providers:
+        try:
+            return fn(system, user_data)[:3500]
+        except (URLError, TimeoutError, RuntimeError, ValueError, KeyError, json.JSONDecodeError) as exc:
+            errors.append(f"{name}: {exc}")
+        except Exception as exc:
+            errors.append(f"{name}: {exc}")
+    return (
+        "AI ustoz hozir ulanmayapti. GROQ_API_KEY, GEMINI_API_KEY yoki "
+        "OLLAMA_BASE_URL sozlamalarini tekshiring."
+    )
